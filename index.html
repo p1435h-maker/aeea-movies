@@ -82,6 +82,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 .mt{font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
 .why{font-size:12.5px;color:#1f5e43}
 .scr{font-weight:800;color:var(--pri);text-align:center;font-size:17px}
+.ml{font-size:12px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ml b{color:var(--pri)}.mk{padding:1px 7px;border-radius:10px;background:#eee}.mk.m2{background:#dff0e0;color:#1d6b2a;font-weight:700}.mk.m1{background:#eef6ee;color:#3d7a45}.mk.m0{background:#f7e6e3;color:#a2493b;text-decoration:line-through}.ess{margin:6px 0 10px}.eg{margin:4px 0;font-size:13px}.eg>span{color:#777}.b.pm{background:#dff0e0;font-weight:700}.b.sc2{opacity:.75}
 .tier{background:#f1ece2;padding:6px 12px;font-size:13px;font-weight:700;color:var(--pri)}
 .b{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;background:var(--chip)}
 .b.w{background:#fdf0e2;color:var(--warn)}.b.u{background:#eef0f6;color:#4a5480}.b.g{background:#e8f4ee;color:#1f5e43}.b.c{background:#efe7fb;color:#5a3d8a}
@@ -110,7 +111,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 30px}foo
 <body>
 <header><div class="hw">
   <div class="logo">🎬</div>
-  <div><h1>أفلام بعيون الجمهور</h1><div class="sig">AboEliasEduApps-AEEA • <span id="ver">الإصدار 2.0.1</span></div></div>
+  <div><h1>أفلام بعيون الجمهور</h1><div class="sig">AboEliasEduApps-AEEA • <span id="ver">الإصدار 2.1</span></div></div>
   <div class="hb"><button class="ib" id="menuBtn">☰ القائمة</button></div>
 </div></header>
 
@@ -150,7 +151,7 @@ let DB, F, films=[], byId={};
 const GEN_AR={Action:'أكشن',Adventure:'مغامرة',Animation:'رسوم متحركة',Biography:'سيرة ذاتية',Comedy:'كوميديا',Crime:'جريمة',Documentary:'وثائقي',Drama:'دراما',Family:'عائلي',Fantasy:'فانتازيا','Film-Noir':'نوار',History:'تاريخي',Horror:'رعب',Music:'موسيقي',Musical:'استعراضي',Mystery:'غموض',Romance:'رومانسي','Sci-Fi':'خيال علمي',Sport:'رياضي',Thriller:'إثارة',War:'حرب',Western:'غرب أمريكي'};
 const LV={0:'غير معروف',1:'لا يوجد',2:'خفيف',3:'متوسط',4:'شديد'};
 const COMP=[['A','تقييم الجمهور',45],['B','إجماع الثقافات',20],['C','المفضلة الشخصية',10],['D','اختبار الزمن',10],['E','الحديث الشعبي',15]];
-const NOW=2026;const APP_VER='2.0.1';
+const NOW=2026;const APP_VER='2.1';
 let RN,LN;try{RN=new Intl.DisplayNames(['ar'],{type:'region'});LN=new Intl.DisplayNames(['ar'],{type:'language'})}catch(e){}
 const cName=c=>c==='SU'?'الاتحاد السوفيتي':c?(RN?RN.of(c):c):'غير معروف';
 const lName=l=>l?(LN?LN.of(l):l):'غير معروفة';
@@ -169,17 +170,18 @@ const save=()=>store.set('state',S);
 async function load(){
   if(window.EMBED){DB=window.EMBED}else{let r;try{r=await fetch('data.json',{cache:'no-cache'})}catch(e){throw new Error('net')}if(!r.ok)throw new Error('missing');DB=await r.json()}
   F=DB.meta.fields;
-  films=DB.films.map(a=>{const o={};F.forEach((f,i)=>o[f]=a[i]);byId[o.id]=o;return o});
+  films=DB.films.map(a=>{const o={};F.forEach((f,i)=>o[f]=a[i]);byId[o.id]=o;o.prim=new Set();o.tags=(o.tags||[]).map(t=>{if(t[0]==='*'){t=t.slice(1);o.prim.add(t)}return t});return o});
   DB.meta.sources.forEach(s=>{if(!(s.k in S.sw))S.sw[s.k]=s.w});
   USR.lists.forEach(l=>{if(!(('u_'+l.id) in S.sw))S.sw['u_'+l.id]=l.w??0.5});
-  applyUser();
+  applyUser();calcTW();
   $('dbInfo').textContent=`${films.length.toLocaleString('ar')} فيلم • تحديث البيانات ${DB.meta.built} • الإصدار ${APP_VER}`;
   buildFilters();buildSim();go();bindAI(document.querySelector('main'));
 }
 function applyUser(){
   USR.lists.forEach(l=>l.items.forEach(([id,rk])=>{const f=byId[id];if(f&&!f.regs.some(r=>r[0]==='u_'+l.id))f.regs.push(['u_'+l.id,rk])}));
-  Object.entries(USR.tags).forEach(([id,ts])=>{const f=byId[id];if(f)f.tags=[...new Set(f.tags.concat(ts))]});
+  Object.entries(USR.tags).forEach(([id,ts])=>{const f=byId[id];if(f){f.tags=[...new Set(f.tags.concat(ts))];ts.forEach(t=>f.prim.add(t))}});
 }
+let TW={};function calcTW(){const df={};let N=0;films.forEach(f=>{if(f.prim.size)N++;f.tags.forEach(t=>df[t]=(df[t]||0)+1)});TW={};for(const t in df)TW[t]=Math.min(5,Math.max(1,Math.log(N/df[t])))}
 function SRCS(){return DB.meta.sources.concat(USR.lists.map(l=>({k:'u_'+l.id,n:l.name+' (مضاف)',r:l.region||'—',kind:'alltime',K:l.items.length,w:l.w??0.5,date:l.date,url:l.url||'',user:1})))}
 const VOC=()=>DB.meta.vocab;const vById=()=>Object.fromEntries(VOC().map(v=>[v.id,v]));
 
@@ -240,8 +242,10 @@ function basePass(f,ignoreSoft){
   if(S.country&&f.c!==S.country)return false;if(S.lang&&f.l!==S.lang)return false;
   if(S.rt1&&f.rt&&f.rt<+S.rt1)return false;if(S.rt2&&f.rt&&f.rt>+S.rt2)return false;
   return true}
-function qMatch(f,P){let n=0,tot=P.tags.length+P.gens.length+(P.words.length?1:0);P.tags.forEach(t=>f.tags.includes(t)&&n++);P.gens.forEach(g=>hasG(f,g)&&n++);
-  if(P.words.length){const tl=(f.t+' '+(AR[f.id]||'')+' '+f.d).toLowerCase();if(P.words.every(w=>tl.includes(w.toLowerCase())))n++}return{n,tot}}
+function qMatch(f,P){let n=0,w=0,ws=0,tot=P.tags.length+P.gens.length+(P.words.length?1:0);const hit=[];
+  P.tags.forEach(t=>{const tw=TW[t]||1;ws+=tw;if(f.tags.includes(t)){n++;const p=f.prim.has(t);w+=tw*(p?1:.45);hit.push([t,p?2:1])}else hit.push([t,0])});
+  P.gens.forEach(g=>{ws+=1;if(hasG(f,g)){n++;w+=1}});
+  if(P.words.length){ws+=1;const tl=(f.t+' '+(AR[f.id]||'')+' '+f.d).toLowerCase();if(P.words.every(x=>tl.includes(x.toLowerCase()))){n++;w+=1}}return{n,tot,es:ws?w/ws:0,hit}}
 function compute(){
   DM=DM||decMedian();
   films.forEach(f=>{f.B=consensus(f).B;f._r=raw(f)});
@@ -249,23 +253,29 @@ function compute(){
   const multi=Math.floor(S.y1/10)!==Math.floor(S.y2/10),fair=S.fair&&multi;
   const P=Q?parseQuery(Q):null;QT=P;let note='';
   const run=ignore=>{let L=films.filter(f=>basePass(f,ignore));
-    if(P){L=L.filter(f=>{const m=qMatch(f,P);f._qn=m.n;f._qt=m.tot;return m.n>0})}
+    if(P){L=L.filter(f=>{const m=qMatch(f,P);f._qn=m.n;f._qt=m.tot;f._es=m.es;f._hit=m.hit;return m.n>0})}
     return L};
   let L=run(false);
+  films.forEach(f=>f._ext=false);
+  if(P&&P.tags.length&&S.tab==='best'&&!SIM){const key=f=>f._qn*100+Math.round(f._es*20);const top=L.reduce((m,f)=>Math.max(m,key(f)),-1);
+    S.tab='all';const ids=new Set(L.map(f=>f.id));const X=run(false).filter(f=>!ids.has(f.id)&&key(f)>top);S.tab='best';
+    if(X.length){X.forEach(f=>f._ext=true);L=L.concat(X);note=`أضفت ${X.length.toLocaleString('ar')} فيلمًا من «كل الأفلام» لأنها أقرب إلى وصفك من أفلام قائمة الأفضل (عليها علامة 🔍).`}}
   if(P&&!L.length){L=run(true);if(L.length)note=`لم أجد نتائج ضمن فلاترك، فهذه نتائج من كل الأفلام${famActive()?' (مع إبقاء الفلتر العائلي)':''}.`}
   L.forEach(f=>f._s=fair?(f._p*.7+f._r*.3):f._r);
   if(SIM){L=L.filter(f=>f.id!==SIM.ref.id);L.forEach(f=>{const r=simScore(SIM.ref,f,SIM.asp);f._sim=r.s;f._why=r.why;f._s=r.s*70+f._s*.3})}
   if(S.tab==='gems'&&!SIM)L.forEach(f=>f._s=f.gem);
   // tiers
-  TIER=false;L.forEach(f=>{f._t=0;f._tl=''});
+  TIER=false;L.forEach(f=>{f._t=0;f._tl='';f._ml=''});
   if(P&&(P.tags.length+P.gens.length+(P.words.length?1:0))>1){TIER=true;L.forEach(f=>{f._t=f._qn;f._tl=f._qn===f._qt?'يطابق كل كلماتك':`يطابق ${f._qn} من ${f._qt}`})}
+  if(P&&P.tags.length){const V=vById();L.forEach(f=>{f._ml=`<div class="ml"><b>تطابق الجوهر ${Math.round(f._es*100)}%</b> ${f._hit.map(([t,k])=>`<span class="mk m${k}">${k?'✔':'✖'} ${V[t].n}${k===2?' ⭐':''}</span>`).join('')}</div>`})}
   else if(S.tags.length>1&&S.tmode==='any'){TIER=true;L.forEach(f=>{const h=S.tags.filter(t=>f.tags.includes(t));f._t=h.length;f._tl=h.length===S.tags.length?'فيه كل الوسوم':`فيه ${h.length} من الوسوم`})}
   else if(S.inc.length>1&&S.gmode!=='all'){TIER=true;const n=S.inc.length;L.forEach(f=>{const h=S.inc.filter(g=>hasG(f,g));f._tl=h.map(g=>GEN_AR[g]).join(' + ');if(S.gmode==='any'){f._t=h.length;f._tl=`فيها ${h.length} من الأنواع المختارة`}else{let k=0;S.inc.forEach((g,i)=>{if(hasG(f,g))k+=2**(n-1-i)});f._t=S.gdir==='desc'?k:-k}})}
-  L.sort((a,b)=>b._t-a._t||b._s-a._s||b.v-a.v);
+  const QE=!!(P&&P.tags.length&&!SIM&&S.tab!=='gems');L.sort((a,b)=>b._t-a._t||(QE?Math.round(b._es*20)-Math.round(a._es*20):0)||b._s-a._s||b.v-a.v);
   TC={};L.forEach(f=>TC[f._t]=(TC[f._t]||0)+1);
   LIST=L;
   renderUnderstood(P);
-  $('notice').innerHTML=note?`<div class="notice">${note}</div>`:(P&&!L.length?noResults():'');
+  let weak='';if(P&&P.tags.length>=2&&L.length&&(L[0]._qn<L[0]._qt||L[0]._es<.6))weak=`<div class="notice">${L[0]._qn<L[0]._qt?`لا يوجد في القاعدة فيلم فيه كل كلماتك؛ أعلى تطابق ${L[0]._qn} من ${L[0]._qt}.`:'التطابق ضعيف في جوهر الأفلام.'} جوهر الأفلام مجموع لـ ${(films.filter(f=>f.prim.size).length).toLocaleString('ar')} فيلم، وأغلب أفلام ما بعد 2017 لم يُجمع جوهرها بعد.<div class="btns"><button class="btn" data-ai="describe">🤖 اقترح لي بالذكاء الاصطناعي</button></div></div>`;
+  $('notice').innerHTML=(note?`<div class="notice">${note}</div>`:'')+(P&&!L.length?noResults():weak);
   bindAI($('notice'));
   $('count').textContent=`${L.length.toLocaleString('ar')} فيلم`+(SIM?` • مرتب حسب التشابه مع «${SIM.ref.t}»`:'')+(S.tab==='gems'?' • مرتبة حسب «الجوهرة»':'');
 }
@@ -315,10 +325,10 @@ function gemWhy(f){const regs=(f.regs||[]).map(r=>{const s=SRCS().find(x=>x.k===
 function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+' مليون':n>=1e3?Math.round(n/1e3)+' ألف':n}
 function render(){
   const p=LIST.slice(0,3);
-  $('pod').innerHTML=p.map((f,i)=>`<div class="pc" data-i="${i}"><div class="m">${i+1}</div><div class="t"><bdi>${esc(title(f))}</bdi></div><div class="mt">${f.y} • ⭐ ${f.r} • ${fmt(f.v)}</div><div class="sc">${f._s.toFixed(1)}</div>${badges(f)}${TIER?`<div class="why">${esc(f._tl)}</div>`:''}${whyLine(f)}</div>`).join('');
+  $('pod').innerHTML=p.map((f,i)=>`<div class="pc" data-i="${i}"><div class="m">${i+1}</div><div class="t">${f._ext?'🔍 ':''}<bdi>${esc(title(f))}</bdi></div><div class="mt">${f.y} • ⭐ ${f.r} • ${fmt(f.v)}</div><div class="sc">${f._s.toFixed(1)}</div>${badges(f)}${TIER?`<div class="why">${esc(f._tl)}</div>`:''}${f._ml||''}${whyLine(f)}</div>`).join('');
   const rest=LIST.slice(3,SHOWN);
   $('list').innerHTML=LIST.length?rest.map((f,i)=>{const pr=LIST[i+2];const h=TIER&&(!pr||pr._t!==f._t)?`<div class="tier">${esc(f._tl)} <small>(${TC[f._t]})</small></div>`:'';
-    return h+`<div class="it" data-i="${i+3}"><div class="rk">${i+4}</div><div><div class="tt"><bdi>${esc(title(f))}</bdi> ${badges(f)}</div><div class="mt"><span>${f.y}</span><span>⭐ ${f.r}</span><span>${fmt(f.v)} صوت</span><span>${cName(f.c)}</span><span>${gList(f).slice(0,3).map(g=>GEN_AR[g]).join('، ')}</span></div>${whyLine(f)}</div><div class="scr">${f._s.toFixed(1)}</div></div>`}).join(''):'<div class="empty">لا توجد أفلام مطابقة. جرّب تخفيف الفلاتر.</div>';
+    return h+`<div class="it" data-i="${i+3}"><div class="rk">${i+4}</div><div><div class="tt">${f._ext?'🔍 ':''}<bdi>${esc(title(f))}</bdi> ${badges(f)}</div><div class="mt"><span>${f.y}</span><span>⭐ ${f.r}</span><span>${fmt(f.v)} صوت</span><span>${cName(f.c)}</span><span>${gList(f).slice(0,3).map(g=>GEN_AR[g]).join('، ')}</span></div>${f._ml||''}${whyLine(f)}</div><div class="scr">${f._s.toFixed(1)}</div></div>`}).join(''):'<div class="empty">لا توجد أفلام مطابقة. جرّب تخفيف الفلاتر.</div>';
   $('more').style.display=LIST.length>SHOWN?'block':'none';
   document.querySelectorAll('[data-i]').forEach(n=>n.onclick=()=>detail(LIST[+n.dataset.i]));
   if(S.showAr)fetchWD(LIST.slice(0,SHOWN));
@@ -403,7 +413,7 @@ function detail(f){const cs=consensus(f),V=vById();const crit=(DB.meta.critics.f
   const ttl=encodeURIComponent(f.t+' '+f.y);
   openSheet(`<div class="sh"><h2 dir="auto"><bdi>${esc(title(f))}</bdi></h2><button class="close">✕</button></div>
   <div class="mt">${esc(f.t)} • ${f.y} • ⭐ ${f.r} من ${f.v.toLocaleString('ar')} صوت • ${cName(f.c)}</div><div style="margin:6px 0">${badges(f)} <b style="font-size:22px;color:var(--pri)">${(f._s??raw(f)).toFixed(1)}</b> <span class="hint">من 100</span></div>
-  ${f.tags.length?`<div class="chips" style="margin-bottom:8px">${f.tags.filter(t=>V[t]).map(t=>`<span class="b">${V[t].e} ${V[t].n}</span>`).join(' ')}</div>`:''}
+  ${f.tags.length?`<div class="ess"><b>جوهر الفيلم</b>${(()=>{const g={};f.tags.filter(t=>V[t]).sort((a,b)=>(f.prim.has(b)-f.prim.has(a))).forEach(t=>(g[V[t].grp]=g[V[t].grp]||[]).push(t));return Object.entries(g).map(([k,ts])=>`<div class="eg"><span>${k}:</span> ${ts.map(t=>`<span class="b ${f.prim.has(t)?'pm':'sc2'}">${f.prim.has(t)?'⭐ ':''}${V[t].e} ${V[t].n}</span>`).join(' ')}</div>`).join('')})()}<div class="hint">⭐ أساسي: اتفق عليه مصدران أو أكثر • بلا نجمة: ثانوي. المصادر: ${[[1,'كلمات TMDB المفتاحية'],[2,'ملخص ويكيبيديا'],[4,'ملخص TMDB'],[8,'مراجعة يدوية']].filter(([b])=>f.src&b).map(x=>x[1]).join('، ')||'الأنواع فقط'}</div></div>`:'<div class="hint">لم يُجمع جوهر هذا الفيلم بعد. يمكنك إضافة وسومه بنفسك أو بالذكاء الاصطناعي.</div>'}
   ${sec('🧮 تفصيل الدرجة',`<div class="bars">${COMP.map(([k,n])=>`<div class="bl"><span>${n}</span><div class="bar"><i style="width:${f[k]}%"></i></div><b>${Math.round(f[k])}</b></div>`).join('')}</div>`)}
   ${sec('👨‍👩‍👧 المحتوى العائلي',`<div class="kv"><div><span>الجنس والعري:</span> ${LV[f.sx]}</div><div><span>العنف:</span> ${LV[f.vi]}</div><div><span>الألفاظ:</span> ${LV[f.pr]}</div><div><span>المخيف:</span> ${LV[f.it]}</div></div><table style="margin-top:8px">${famRows}</table><div class="hint">«موجود/لا يوجد» يحفظ تصحيحك على جهازك ويدخل في الفلترة.</div><div class="btns"><button class="btn" data-ai="family" data-id="${f.id}">🤖 اسأل الذكاء الاصطناعي عن محتواه</button><a class="btn alt" target="_blank" href="https://www.imdb.com/title/tt${f.id}/parentalguide">دليل الأهل IMDb</a><a class="btn alt" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent('site:kids-in-mind.com '+f.t)}">Kids-in-Mind</a><a class="btn alt" target="_blank" href="https://www.commonsensemedia.org/search/${encodeURIComponent(f.t)}">Common Sense</a></div>`)}
   ${sec('🌍 في قوائم الجمهور حول العالم',`<div class="kv"><div><span>الظهور:</span> ${cs.hit} من ${cs.app}</div><div><span>متوسط المركز:</span> ${cs.avg?cs.avg.toFixed(1):'—'}</div><div><span>أفضل مركز:</span> ${cs.best??'—'}</div><div><span>أسوأ مركز:</span> ${cs.worst??'—'}</div></div><div class="chips" style="margin-top:6px">${(f.regs||[]).map(([k,r])=>{const s=SRCS().find(x=>x.k===k);return s?`<span class="b">${esc(s.n)}: ${r}</span>`:''}).join(' ')}</div>${crit?`<div style="margin-top:8px"><span class="b c">للمقارنة: إجماع النقاد 2025 — المركز ${crit[0]} (${crit[2]} من 30 قائمة)</span></div>`:''}`)}
@@ -491,7 +501,7 @@ function howPage(){openSheet(`<div class="sh"><h2>❓ كيف يُحسب التر
   ${sec('إجماع الثقافات (معادلة الغياب)','قوائم الجمهور في الصين وروسيا وبولندا وإسبانيا وفرنسا وتركيا وLetterboxd وقوائم سنوية. مركز الفيلم يبقى كما هو، والغائب عن قائمة طولها K يأخذ (K+1+U)÷2، حيث U = 500 لقوائم كل العصور و100 للسنوية.')}
   ${sec('المفضلة واختبار الزمن والحديث الشعبي','المفضلة: قائمة الأكثر تفضيلًا في Letterboxd بوزن صغير. الزمن: الفيلم يأخذ نقاطه كاملة بعد 15 سنة، وأفلام آخر 3 سنوات «مبدئية». الحديث الشعبي: عدد لغات ويكيبيديا مع حجم المقيّمين.')}
   ${sec('الجواهر المخفية','أفلام تقييمها 7.3 فأكثر وأصواتها بين 3 و40 ألفًا: تأخذ نقاطًا لارتفاع تقييمها مقارنة بعقدها، ولقلة شهرتها، ولظهورها في قوائم جمهور محلية. يُخفَّض وزن الأفلام ذات التقييم 9+ بأصوات قليلة لاحتمال التصويت الموجّه.')}
-  ${sec('البحث الذكي والتشابه','يفهم الكلمات العربية ومرادفاتها ويحولها إلى وسوم. النتائج: ما يطابق كل الكلمات أولًا ثم الأقرب. إن لم يجد ضمن فلاترك يبحث في كل الأفلام (مع إبقاء الفلتر العائلي). «يشبه فيلم» يقارن الوسوم في النواحي التي تختارها.')}
+  ${sec('البحث بجوهر الفيلم','يحول كلماتك إلى صفات. جوهر كل فيلم مأخوذ من الكلمات المفتاحية في TMDB، مؤكدًا بملخص القصة في ويكيبيديا وTMDB، مع مراجعة يدوية لأفلام مهمة. الصفة ⭐ أساسية إذا اتفق عليها مصدران، وإلا فهي ثانوية. الترتيب: ما يطابق كل كلماتك أولًا، ثم الأكثر، وداخل كل مجموعة الأقوى جوهرًا (الصفات الأساسية والنادرة مثل «كوخ» تزن أكثر من الشائعة مثل «امرأة»)، ثم الأفضل تقييمًا. في تبويب «الأفضل» يُضاف أي فيلم أقرب لوصفك من «كل الأفلام» بعلامة 🔍.')}
   ${sec('حدود البيانات','وسوم الأجواء من كلمات TMDB المفتاحية لنحو 4,400 فيلم مشهور. «كل الأفلام» من بيانات IMDb حتى يناير 2023 للأفلام غير المشهورة، وبيانات 2026 للمشهورة. المحتوى العائلي التفصيلي يُستكمل بما تضيفه أنت والذكاء الاصطناعي.')}`)}
 function settingsPage(){openSheet(`<div class="sh"><h2>⚙️ الإعدادات</h2><button class="close">✕</button></div>
   ${sec('🔤 أسماء الأفلام',`<label class="row"><input type="checkbox" id="sAr" ${S.showAr?'checked':''}> عرض الأسماء العربية (تُجلب من ويكيبيديا عند الاتصال وتُحفظ)</label>`,true)}

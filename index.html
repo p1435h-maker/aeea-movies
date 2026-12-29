@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>أفلام الجمهور — AboEliasEduApps-AEEA</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c1d21;--mut:#6b6f78;--line:#e7e3da;--pri:#0f4c5c;--pri2:#13697d;--acc:#e36414;--soft:#eef4f5;--ok:#2d7a55;--bad:#b23a3a;--warn:#b5651d;--chip:#f1eee7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top))}
+.hw{max-width:1000px;margin:auto;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:19px;flex:none}
+h1{font-size:17px;margin:0;line-height:1.2}
+.sig{font-size:11px;opacity:.85;direction:ltr;text-align:right}
+.hb{margin-inline-start:auto;display:flex;gap:6px}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+main{max-width:1000px;margin:12px auto 40px;padding:0 12px}
+.tabs{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:4px;margin-bottom:10px}
+.tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;cursor:pointer;color:var(--mut);font-weight:600;font-size:14px}
+.tabs button.on{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 14px;font-size:16px}
+.fbtn{border:0;background:var(--pri);color:#fff;border-radius:12px;padding:0 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.under{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 10px;font-size:13px}
+.pill button{border:0;background:none;cursor:pointer;color:var(--mut);padding:0 2px;font-size:13px}
+.lnk{border:0;background:none;color:var(--pri2);cursor:pointer;padding:0;font-size:13px;text-decoration:underline}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;user-select:none;min-height:48px}
+.ch .ar{transition:transform .18s;color:var(--mut);flex:none}
+.card.open>.ch .ar{transform:rotate(-90deg)}
+.ch b{font-size:14.5px;flex:none}
+.ch .sm{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ch .sm.act{color:var(--pri);font-weight:600}
+.ch .x{border:0;background:var(--chip);border-radius:50%;width:26px;height:26px;cursor:pointer;flex:none;color:var(--mut)}
+.cb{display:none;padding:2px 14px 14px}
+.card.open>.cb{display:block}
+.card .card{border-radius:10px;margin:6px 0;background:#fcfbf8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13.5px;user-select:none}
+.chip.inc{background:#e5f2ea;border-color:#9fd0b6;color:#1f5e43}
+.chip.exc{background:#fbe9e9;border-color:#e3a5a5;color:#8e2b2b;text-decoration:line-through}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip .pn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#1f5e43;color:#fff;font-size:11px;margin-inline-end:4px}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;margin:6px 0}
+.seg button{flex:1;border:0;background:none;border-radius:8px;padding:7px 4px;cursor:pointer;font-size:13px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hint{font-size:12.5px;color:var(--mut);margin:6px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.row input[type=number]{width:90px}
+input[type=number],input[type=text],input[type=search],select,textarea{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:16px}
+select{width:100%}
+textarea{width:100%;min-height:90px;resize:vertical}
+.tri{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.tri .seg{margin:0}.tri .seg button{padding:5px 9px;white-space:nowrap;font-size:12.5px}
+.sl{display:grid;grid-template-columns:1fr 90px 36px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+.sl small{display:block;color:var(--mut);font-size:11px}
+.btn{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.notice{background:#fff7ec;border:1px solid #f1d3ad;color:#7a4510;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.count{color:var(--mut);font-size:13px;margin:8px 2px}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:620px){.pod{grid-template-columns:1fr}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;position:relative}
+.pc .m{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.pc:nth-child(1) .m{background:#c9972b}.pc:nth-child(2) .m{background:#8f98a8}.pc:nth-child(3) .m{background:#b0703c}
+.pc .t{font-weight:700;margin-left:36px}
+.pc .sc{font-size:22px;font-weight:800;color:var(--pri)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 54px;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.it:hover{background:#faf8f3}
+.rk{font-weight:800;color:var(--pri);text-align:center}
+.tt{font-weight:600}
+.mt{font-size:12.5px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap}
+.why{font-size:12.5px;color:#1f5e43}
+.scr{font-weight:800;color:var(--pri);text-align:center;font-size:17px}
+.tier{background:#f1ece2;padding:6px 12px;font-size:13px;font-weight:700;color:var(--pri)}
+.b{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;background:var(--chip)}
+.b.w{background:#fdf0e2;color:var(--warn)}.b.u{background:#eef0f6;color:#4a5480}.b.g{background:#e8f4ee;color:#1f5e43}.b.c{background:#efe7fb;color:#5a3d8a}
+.more{display:block;margin:12px auto;border:0;background:var(--pri);color:#fff;border-radius:10px;padding:10px 22px;cursor:pointer}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.ov{position:fixed;inset:0;background:rgba(20,20,28,.45);display:none;z-index:40;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:18px}}
+.sh{display:flex;align-items:start;gap:10px;margin-bottom:8px}
+.sh h2{margin:0;font-size:19px;flex:1}
+.close{border:0;background:var(--chip);border-radius:50%;width:34px;height:34px;cursor:pointer;flex:none}
+.bars .bl{display:grid;grid-template-columns:120px minmax(0,1fr) 34px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar{height:8px;background:var(--chip);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri2)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;font-size:13.5px}
+.kv span{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+a{color:var(--pri2)}
+.ac{position:relative}.acl{position:absolute;inset-inline:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:10px;z-index:5;max-height:240px;overflow:auto}
+.acl div{padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:14px}.acl div:hover{background:var(--soft)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 30px}footer b{direction:ltr;display:inline-block;color:var(--pri)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:14px;display:none}
+@media(prefers-reduced-motion:reduce){.ch .ar{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="hw">
+  <div class="logo">🎬</div>
+  <div><h1>أفلام بعيون الجمهور</h1><div class="sig">AboEliasEduApps-AEEA • <span id="ver">الإصدار 2.0</span></div></div>
+  <div class="hb"><button class="ib" id="menuBtn">☰ القائمة</button></div>
+</div></header>
+
+<main>
+  <div class="tabs" id="tabs"><button data-v="best" class="on">الأفضل</button><button data-v="all">كل الأفلام</button><button data-v="gems">💎 جواهر مخفية</button></div>
+  <div class="sbox"><input type="search" id="q" placeholder="ابحث: اسم فيلم، أو «ثلج + جبل + وحيد»"><button class="fbtn" id="fBtn">⚙️ الفلاتر</button></div>
+  <div class="under" id="understood"></div>
+  <div id="notice"></div>
+  <div class="card" id="descCard"><div class="ch"><span class="ar">◂</span><b>✍️ صِف الفيلم الذي تريده</b><span class="sm" id="descSm">وصف حر، أو «يشبه فيلم...»</span></div>
+    <div class="cb">
+      <div class="seg" id="dmode"><button data-v="free" class="on">وصف حر</button><button data-v="sim">يشبه فيلم...</button></div>
+      <div id="dFree"><textarea id="dText" placeholder="مثال: شخص وحيد في كوخ في جبل في الغابة يدافع عن نفسه ضد دب"></textarea>
+        <div class="btns"><button class="btn" id="dGo">ابحث بالوصف</button><button class="btn alt" data-ai="describe">🤖 افهم وصفي بالذكاء الاصطناعي</button></div></div>
+      <div id="dSim" style="display:none">
+        <div class="ac"><input type="text" id="simIn" placeholder="اكتب اسم الفيلم، مثل Prisoners" style="width:100%"><div class="acl" id="simList" style="display:none"></div></div>
+        <div class="hint">من أي ناحية؟</div><div class="chips" id="simAsp"></div>
+        <div class="btns"><button class="btn" id="simGo">اعرض الأفلام المشابهة</button><button class="btn alt" data-ai="similar">🤖 اقترح بالذكاء الاصطناعي</button><button class="lnk" id="simClear">إلغاء التشابه</button></div>
+      </div>
+    </div></div>
+  <div class="under" id="active"></div>
+  <div id="filters" style="display:none"></div>
+  <div class="count" id="count"></div>
+  <div class="pod" id="pod"></div>
+  <div class="list" id="list"></div>
+  <button class="more" id="more">عرض 60 فيلمًا آخر</button>
+  <footer><span id="dbInfo"></span><br>تصميم وتطوير <b>AboEliasEduApps-AEEA</b></footer>
+</main>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ================= data ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB, F, films=[], byId={};
+const GEN_AR={Action:'أكشن',Adventure:'مغامرة',Animation:'رسوم متحركة',Biography:'سيرة ذاتية',Comedy:'كوميديا',Crime:'جريمة',Documentary:'وثائقي',Drama:'دراما',Family:'عائلي',Fantasy:'فانتازيا','Film-Noir':'نوار',History:'تاريخي',Horror:'رعب',Music:'موسيقي',Musical:'استعراضي',Mystery:'غموض',Romance:'رومانسي','Sci-Fi':'خيال علمي',Sport:'رياضي',Thriller:'إثارة',War:'حرب',Western:'غرب أمريكي'};
+const LV={0:'غير معروف',1:'لا يوجد',2:'خفيف',3:'متوسط',4:'شديد'};
+const COMP=[['A','تقييم الجمهور',45],['B','إجماع الثقافات',20],['C','المفضلة الشخصية',10],['D','اختبار الزمن',10],['E','الحديث الشعبي',15]];
+const NOW=2026;const APP_VER='2.0';
+let RN,LN;try{RN=new Intl.DisplayNames(['ar'],{type:'region'});LN=new Intl.DisplayNames(['ar'],{type:'language'})}catch(e){}
+const cName=c=>c==='SU'?'الاتحاد السوفيتي':c?(RN?RN.of(c):c):'غير معروف';
+const lName=l=>l?(LN?LN.of(l):l):'غير معروفة';
+const store={get(k,d){try{const v=localStorage.getItem('aeea_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('aeea_'+k,JSON.stringify(v))}catch(e){}}};
+const USR=store.get('usr',{fam:{},tags:{},lists:[],sites:[]});
+const AR=store.get('ar',{});
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
+
+/* ================= state ================= */
+const DEF={tab:'best',y1:1900,y2:NOW,fair:true,gmode:'all',gdir:'desc',inc:[],exc:[],tmode:'all',tags:[],famPreset:'any',fam:{},hideUnv:false,vi:0,pr:0,dr:0,it:0,country:'',lang:'',rt1:'',rt2:'',w:{A:45,B:20,C:10,D:10,E:15},sw:{},showAr:false};
+let S=Object.assign({},DEF,store.get('state',{}));
+let Q='',QT=[],SIM=null,SHOWN=60,OPEN=null;
+const save=()=>store.set('state',S);
+
+/* ================= load ================= */
+async function load(){
+  if(window.EMBED){DB=window.EMBED}else{const r=await fetch('data.json');DB=await r.json()}
+  F=DB.meta.fields;
+  films=DB.films.map(a=>{const o={};F.forEach((f,i)=>o[f]=a[i]);byId[o.id]=o;return o});
+  DB.meta.sources.forEach(s=>{if(!(s.k in S.sw))S.sw[s.k]=s.w});
+  USR.lists.forEach(l=>{if(!(('u_'+l.id) in S.sw))S.sw['u_'+l.id]=l.w??0.5});
+  applyUser();
+  $('dbInfo').textContent=`${films.length.toLocaleString('ar')} فيلم • تحديث البيانات ${DB.meta.built} • الإصدار ${APP_VER}`;
+  buildFilters();buildSim();go();
+}
+function applyUser(){
+  USR.lists.forEach(l=>l.items.forEach(([id,rk])=>{const f=byId[id];if(f&&!f.regs.some(r=>r[0]==='u_'+l.id))f.regs.push(['u_'+l.id,rk])}));
+  Object.entries(USR.tags).forEach(([id,ts])=>{const f=byId[id];if(f)f.tags=[...new Set(f.tags.concat(ts))]});
+}
+function SRCS(){return DB.meta.sources.concat(USR.lists.map(l=>({k:'u_'+l.id,n:l.name+' (مضاف)',r:l.region||'—',kind:'alltime',K:l.items.length,w:l.w??0.5,date:l.date,url:l.url||'',user:1})))}
+const VOC=()=>DB.meta.vocab;const vById=()=>Object.fromEntries(VOC().map(v=>[v.id,v]));
+
+/* ================= scoring ================= */
+function consensus(f){const m=Object.fromEntries((f.regs||[]).map(([k,r])=>[k,r]));const G={alltime:{sv:0,sp:0,W:0},yearly:{sv:0,sp:0,W:0}};let app=0,hit=0,rs=[];
+  for(const s of SRCS()){const w=S.sw[s.k]??s.w;if(s.kind==='yearly'&&s.yr!==f.y&&!(s.k in m))continue;app++;const U=s.kind==='yearly'?100:500;const pen=s.K>=U?U+1:(s.K+1+U)/2;
+    if(s.k in m){hit++;rs.push(m[s.k])}if(!w)continue;const g=G[s.kind];g.W+=w;g.sv+=w*(s.k in m?m[s.k]:pen);g.sp+=w*pen}
+  const parts=Object.values(G).filter(g=>g.W>0).map(g=>Math.max(0,100*(g.sp/g.W-g.sv/g.W)/(g.sp/g.W-1)));
+  return{B:parts.length?parts.reduce((a,b)=>a+b,0)/parts.length:0,app,hit,avg:rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null,best:rs.length?Math.min(...rs):null,worst:rs.length?Math.max(...rs):null}}
+function raw(f){let s=0,t=0;for(const[k]of COMP){s+=f[k]*S.w[k];t+=S.w[k]}return t?s/t:0}
+const hasG=(f,g)=>(f.g>>DB.meta.genres.indexOf(g))&1;
+const gList=f=>DB.meta.genres.filter((g,i)=>(f.g>>i)&1);
+
+/* ================= family ================= */
+const SEXCATS=['innuendo','sexi','sexe','reveal','maleup','malemore','femp','feme'];
+const PRESETS={strict:{name:'عائلي صارم',v:k=>'block'},mod:{name:'عائلي معتدل',v:k=>k==='kiss'?'allow':'block'},any:{name:'الكل (بلا فلترة)',v:k=>'any'}};
+function famState(f,k){const u=(USR.fam[f.id]||{})[k];if(u===1)return 'yes';if(u===0)return 'no';
+  if((f.fam||[]).includes(k))return 'yes';
+  if(SEXCATS.includes(k)){if(f.sx===1)return 'no';if(f.sx>=3&&['sexi','sexe','feme','femp','malemore','reveal'].includes(k))return 'likely'}
+  return 'unknown'}
+function famCheck(f){let unk=0,bad=[];for(const c of DB.meta.fam){const st=S.fam[c.id]||'any';if(st!=='block')continue;const s=famState(f,c.id);if(s==='yes'||s==='likely')bad.push(c.n);else if(s==='unknown')unk++}
+  return{ok:!bad.length,unk,bad}}
+const famActive=()=>DB.meta.fam.some(c=>S.fam[c.id]==='block');
+
+/* ================= query parsing ================= */
+function parseQuery(text){
+  const t=' '+text.replace(/[+،,]/g,' ').replace(/\s+/g,' ').trim()+' ';const tags=new Set(),gens=new Set();let rest=t;
+  const syn=[];VOC().forEach(v=>(v.syn+'|'+v.n).split('|').forEach(s=>s&&syn.push([s.trim(),'t',v.id])));
+  Object.entries(GEN_AR).forEach(([g,a])=>syn.push([a,'g',g]));
+  syn.sort((a,b)=>b[0].length-a[0].length);
+  for(const[s,kind,id]of syn){const re=new RegExp('(^|\\s|ال)'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s|$)');if(re.test(rest)){kind==='t'?tags.add(id):gens.add(id);rest=rest.replace(re,' ')}}
+  const words=rest.split(/\s+/).filter(w=>w.length>1&&!/^(فيلم|أفلام|افلام|عن|في|مع|من|على|و|او|أو|يكون|اريد|أريد|شخص)$/.test(w));
+  return{tags:[...tags],gens:[...gens],words}}
+
+/* ================= main compute ================= */
+let LIST=[],TIER=false,TC={};
+function decMedian(){const by={};films.forEach(f=>{const d=Math.floor(f.y/10)*10;(by[d]=by[d]||[]).push(f.v)});const o={};for(const d in by){const a=by[d].sort((x,y)=>x-y);o[d]=a[a.length>>1]}return o}
+let DM=null;
+function basePass(f,ignoreSoft){
+  if(S.tab==='best'&&!f.best)return false; if(S.tab==='gems'&&!(f.gem>0))return false;
+  if(S.tab==='best'&&f.v<0.2*DM[Math.floor(f.y/10)*10])return false;
+  // family & content: always applied
+  const fc=famCheck(f);f._unk=fc.unk;if(!fc.ok)return false;if(S.hideUnv&&fc.unk&&famActive())return false;
+  for(const k of['vi','pr','dr','it'])if(S[k]&&f[k]>S[k])return false;
+  if(ignoreSoft)return true;
+  if(f.y<S.y1||f.y>S.y2)return false;
+  if(S.inc.length){const has=S.inc.filter(g=>hasG(f,g)).length;if(S.gmode==='all'&&has<S.inc.length)return false;if(S.gmode==='any'&&!has)return false;if(S.gmode==='pri'&&!hasG(f,S.inc[0]))return false}
+  if(S.exc.length&&S.exc.some(g=>hasG(f,g)))return false;
+  if(S.tags.length){const has=S.tags.filter(t=>f.tags.includes(t)).length;if(S.tmode==='all'&&has<S.tags.length)return false;if(S.tmode==='any'&&!has)return false}
+  if(S.country&&f.c!==S.country)return false;if(S.lang&&f.l!==S.lang)return false;
+  if(S.rt1&&f.rt&&f.rt<+S.rt1)return false;if(S.rt2&&f.rt&&f.rt>+S.rt2)return false;
+  return true}
+function qMatch(f,P){let n=0,tot=P.tags.length+P.gens.length+(P.words.length?1:0);P.tags.forEach(t=>f.tags.includes(t)&&n++);P.gens.forEach(g=>hasG(f,g)&&n++);
+  if(P.words.length){const tl=(f.t+' '+(AR[f.id]||'')+' '+f.d).toLowerCase();if(P.words.every(w=>tl.includes(w.toLowerCase())))n++}return{n,tot}}
+function compute(){
+  DM=DM||decMedian();
+  films.forEach(f=>{f.B=consensus(f).B;f._r=raw(f)});
+  const by={};films.forEach(f=>{const d=Math.floor(f.y/10)*10;(by[d]=by[d]||[]).push(f)});for(const d in by){const a=by[d].sort((x,y)=>x._r-y._r);a.forEach((f,i)=>f._p=a.length>1?100*i/(a.length-1):100)}
+  const multi=Math.floor(S.y1/10)!==Math.floor(S.y2/10),fair=S.fair&&multi;
+  const P=Q?parseQuery(Q):null;QT=P;let note='';
+  const run=ignore=>{let L=films.filter(f=>basePass(f,ignore));
+    if(P){L=L.filter(f=>{const m=qMatch(f,P);f._qn=m.n;f._qt=m.tot;return m.n>0})}
+    return L};
+  let L=run(false);
+  if(P&&!L.length){L=run(true);if(L.length)note=`لم أجد نتائج ضمن فلاترك، فهذه نتائج من كل الأفلام${famActive()?' (مع إبقاء الفلتر العائلي)':''}.`}
+  L.forEach(f=>f._s=fair?(f._p*.7+f._r*.3):f._r);
+  if(SIM){L=L.filter(f=>f.id!==SIM.ref.id);L.forEach(f=>{const r=simScore(SIM.ref,f,SIM.asp);f._sim=r.s;f._why=r.why;f._s=r.s*70+f._s*.3})}
+  if(S.tab==='gems'&&!SIM)L.forEach(f=>f._s=f.gem);
+  // tiers
+  TIER=false;L.forEach(f=>{f._t=0;f._tl=''});
+  if(P&&(P.tags.length+P.gens.length+(P.words.length?1:0))>1){TIER=true;L.forEach(f=>{f._t=f._qn;f._tl=f._qn===f._qt?'يطابق كل كلماتك':`يطابق ${f._qn} من ${f._qt}`})}
+  else if(S.tags.length>1&&S.tmode==='any'){TIER=true;L.forEach(f=>{const h=S.tags.filter(t=>f.tags.includes(t));f._t=h.length;f._tl=h.length===S.tags.length?'فيه كل الوسوم':`فيه ${h.length} من الوسوم`})}
+  else if(S.inc.length>1&&S.gmode!=='all'){TIER=true;const n=S.inc.length;L.forEach(f=>{const h=S.inc.filter(g=>hasG(f,g));f._tl=h.map(g=>GEN_AR[g]).join(' + ');if(S.gmode==='any'){f._t=h.length;f._tl=`فيها ${h.length} من الأنواع المختارة`}else{let k=0;S.inc.forEach((g,i)=>{if(hasG(f,g))k+=2**(n-1-i)});f._t=S.gdir==='desc'?k:-k}})}
+  L.sort((a,b)=>b._t-a._t||b._s-a._s||b.v-a.v);
+  TC={};L.forEach(f=>TC[f._t]=(TC[f._t]||0)+1);
+  LIST=L;
+  renderUnderstood(P);
+  $('notice').innerHTML=note?`<div class="notice">${note}</div>`:(P&&!L.length?noResults():'');
+  bindAI($('notice'));
+  $('count').textContent=`${L.length.toLocaleString('ar')} فيلم`+(SIM?` • مرتب حسب التشابه مع «${SIM.ref.t}»`:'')+(S.tab==='gems'?' • مرتبة حسب «الجوهرة»':'');
+}
+function noResults(){const q=encodeURIComponent(Q);return `<div class="notice">لم أجد أفلامًا بهذه الكلمات حتى في كل الأفلام.<div class="btns"><button class="btn" data-ai="describe">🤖 اسأل الذكاء الاصطناعي</button><a class="btn alt" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent('فيلم '+Q)}">ابحث في جوجل</a><a class="btn alt" target="_blank" href="https://www.themoviedb.org/search?query=${q}">ابحث في TMDB</a></div></div>`}
+function renderUnderstood(P){const u=$('understood');if(!P){u.innerHTML='';return}const V=vById();
+  u.innerHTML='فهمت: '+P.tags.map(t=>`<span class="pill">${V[t].e} ${V[t].n}<button data-rm="t:${t}">✕</button></span>`).join('')+P.gens.map(g=>`<span class="pill">${GEN_AR[g]}<button data-rm="g:${g}">✕</button></span>`).join('')+(P.words.length?`<span class="pill">🔤 «${esc(P.words.join(' '))}» في الاسم<button data-rm="w:">✕</button></span>`:'')+(!P.tags.length&&!P.gens.length&&!P.words.length?'<span class="hint">لا شيء</span>':'');
+  u.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.rm.split(':');const V2=vById();let q=Q;
+    if(k==='t'){(V2[v].syn+'|'+V2[v].n).split('|').forEach(s=>q=q.replace(s,''))}else if(k==='g'){q=q.replace(GEN_AR[v],'')}else{P.words.forEach(w=>q=q.replace(w,''))}
+    Q=q.replace(/\s*\+\s*\+/g,' + ').trim();$('q').value=Q;go()})}
+
+/* ================= similarity ================= */
+const ASP=[['env','البيئة والمكان والطقس',1],['mood','الجو والمزاج',1],['rel','العلاقات والبطل',1],['story','القصة',0],['genre','النوع',0],['dir','المخرج',0],['era','الحقبة',0],['country','البلد',0]];
+function simScore(a,b,asp){const V=vById();let s=0,W=0,why=[];
+  const set=(f,x)=>new Set(f.tags.filter(t=>V[t]&&(V[t].asp===x||(x==='story'&&V[t].asp==='struct'))));
+  for(const[k]of ASP){if(!asp.includes(k))continue;W++;
+    if(['env','mood','rel','story'].includes(k)){const A=set(a,k),B=set(b,k);if(!A.size)continue;const inter=[...A].filter(x=>B.has(x));const u=new Set([...A,...B]).size;s+=inter.length/u;inter.forEach(t=>why.push(V[t].e+' '+V[t].n))}
+    else if(k==='genre'){const A=a.g,B=b.g;let i=0,u=0;for(let j=0;j<22;j++){const x=(A>>j)&1,y=(B>>j)&1;i+=x&y;u+=x|y}if(u)s+=i/u;if(i)why.push('نوع مشابه')}
+    else if(k==='dir'){if(a.d&&b.d&&a.d.split(',').some(d=>b.d.includes(d.trim()))){s+=1;why.push('المخرج نفسه')}}
+    else if(k==='era'){const d=Math.abs(a.y-b.y);s+=Math.max(0,1-d/20);if(d<=5)why.push('الحقبة نفسها')}
+    else if(k==='country'){if(a.c&&a.c===b.c){s+=1;why.push(cName(a.c))}}}
+  return{s:W?s/W:0,why:[...new Set(why)].slice(0,5)}}
+function buildSim(){const box=$('simAsp');let sel=ASP.filter(a=>a[2]).map(a=>a[0]);
+  box.innerHTML=ASP.map(([k,n])=>`<span class="chip ${sel.includes(k)?'on':''}" data-k="${k}">${n}</span>`).join('');
+  box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;sel=sel.includes(k)?sel.filter(x=>x!==k):sel.concat(k);e.target.classList.toggle('on')};
+  const inp=$('simIn'),lst=$('simList');let ref=null;
+  inp.oninput=()=>{const v=inp.value.trim().toLowerCase();if(v.length<2){lst.style.display='none';return}
+    const m=films.filter(f=>f.t.toLowerCase().includes(v)||(AR[f.id]||'').includes(v)).sort((a,b)=>b.v-a.v).slice(0,8);
+    lst.innerHTML=m.map(f=>`<div data-id="${f.id}">${esc(f.t)} (${f.y})</div>`).join('');lst.style.display=m.length?'block':'none'};
+  lst.onclick=e=>{const id=e.target.dataset.id;if(!id)return;ref=byId[id];inp.value=ref.t+' ('+ref.y+')';lst.style.display='none'};
+  $('simGo').onclick=()=>{if(!ref){toast('اختر الفيلم من القائمة أولًا');return}
+    const V=vById();const rt=ref.tags.filter(t=>V[t]);if(!rt.length&&sel.some(k=>['env','mood','rel','story'].includes(k)))toast('هذا الفيلم ليس له وسوم أجواء كافية؛ جرّب زر الذكاء الاصطناعي');
+    SIM={ref,asp:sel.slice()};$('descSm').textContent='يشبه: '+ref.t;$('descSm').classList.add('act');go()};
+  $('simClear').onclick=()=>{SIM=null;$('descSm').textContent='وصف حر، أو «يشبه فيلم...»';$('descSm').classList.remove('act');go()};
+  window._simRef=()=>ref;window._simSel=()=>sel;
+  $('dmode').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('dmode').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('dFree').style.display=v==='free'?'':'none';$('dSim').style.display=v==='sim'?'':'none'};
+  $('dGo').onclick=()=>{Q=$('dText').value.trim();$('q').value=Q;go()};
+  $('descCard').querySelector('.ch').onclick=()=>$('descCard').classList.toggle('open');
+}
+
+/* ================= render ================= */
+function title(f){return S.showAr&&AR[f.id]?AR[f.id]:f.t}
+function badges(f){let b='';if(f.y>=NOW-2)b+='<span class="b w">مبدئي</span> ';if(famActive()&&f._unk)b+='<span class="b u">غير مُتحقَّق</span> ';if(f.gem>0&&S.tab!=='best')b+='<span class="b g">💎</span> ';return b}
+function whyLine(f){if(SIM&&f._why&&f._why.length)return `<div class="why">يشبهه في: ${f._why.join(' · ')}</div>`;
+  if(S.tab==='gems')return `<div class="why">${gemWhy(f)}</div>`;return ''}
+function gemWhy(f){const regs=(f.regs||[]).map(r=>{const s=SRCS().find(x=>x.k===r[0]);return s?s.r:''}).filter(Boolean);return `تقييم ${f.r} من ${fmt(f.v)} مشاهد فقط`+(regs.length?' — محبوب في '+[...new Set(regs)].slice(0,2).join('، '):'')+(f.c?' • '+cName(f.c):'')}
+function fmt(n){return n>=1e6?(n/1e6).toFixed(1)+' مليون':n>=1e3?Math.round(n/1e3)+' ألف':n}
+function render(){
+  const p=LIST.slice(0,3);
+  $('pod').innerHTML=p.map((f,i)=>`<div class="pc" data-i="${i}"><div class="m">${i+1}</div><div class="t"><bdi>${esc(title(f))}</bdi></div><div class="mt">${f.y} • ⭐ ${f.r} • ${fmt(f.v)}</div><div class="sc">${f._s.toFixed(1)}</div>${badges(f)}${TIER?`<div class="why">${esc(f._tl)}</div>`:''}${whyLine(f)}</div>`).join('');
+  const rest=LIST.slice(3,SHOWN);
+  $('list').innerHTML=LIST.length?rest.map((f,i)=>{const pr=LIST[i+2];const h=TIER&&(!pr||pr._t!==f._t)?`<div class="tier">${esc(f._tl)} <small>(${TC[f._t]})</small></div>`:'';
+    return h+`<div class="it" data-i="${i+3}"><div class="rk">${i+4}</div><div><div class="tt"><bdi>${esc(title(f))}</bdi> ${badges(f)}</div><div class="mt"><span>${f.y}</span><span>⭐ ${f.r}</span><span>${fmt(f.v)} صوت</span><span>${cName(f.c)}</span><span>${gList(f).slice(0,3).map(g=>GEN_AR[g]).join('، ')}</span></div>${whyLine(f)}</div><div class="scr">${f._s.toFixed(1)}</div></div>`}).join(''):'<div class="empty">لا توجد أفلام مطابقة. جرّب تخفيف الفلاتر.</div>';
+  $('more').style.display=LIST.length>SHOWN?'block':'none';
+  document.querySelectorAll('[data-i]').forEach(n=>n.onclick=()=>detail(LIST[+n.dataset.i]));
+  if(S.showAr)fetchWD(LIST.slice(0,SHOWN));
+}
+function go(keep){if(!keep)SHOWN=60;compute();render();renderActive();save()}
+$('more').onclick=()=>{SHOWN+=60;render()};
+
+/* ================= filter cards ================= */
+function card(id,title,body,sum,act){return `<div class="card ${OPEN===id?'open':''}" data-card="${id}"><div class="ch"><span class="ar">◂</span><b>${title}</b><span class="sm ${act?'act':''}">${sum}</span>${act?`<button class="x" data-clear="${id}" title="مسح">✕</button>`:''}</div><div class="cb">${body}</div></div>`}
+function sums(){const V=vById();return{
+  time:[S.y1===S.y2?S.y1:`${S.y1}–${S.y2}`,!(S.y1===DEF.y1&&S.y2===NOW)],
+  cmp:[S.fair?'منصف للعصور':'مطلق',!S.fair],
+  gen:[S.inc.length||S.exc.length?S.inc.map(g=>GEN_AR[g]).join(S.gmode==='all'?' و ':' + ')+(S.exc.length?' • بدون '+S.exc.map(g=>GEN_AR[g]).join('، '):'')+(S.inc.length>1?` (${{all:'كلها معًا',any:'أيٌّ منها',pri:'بالأولوية'}[S.gmode]})`:''):'الكل',S.inc.length||S.exc.length],
+  tags:[S.tags.length?S.tags.map(t=>V[t].e+' '+V[t].n).join(' + '):'لا شيء',S.tags.length],
+  fam:[famActive()?(PRESETS[S.famPreset]?.name||'مخصص'):'بلا فلترة',famActive()],
+  cont:[['vi','pr','dr','it'].filter(k=>S[k]).length?'مفعّل':'الكل',['vi','pr','dr','it'].some(k=>S[k])],
+  geo:[(S.country?cName(S.country):'')+(S.lang?' • '+lName(S.lang):'')||'الكل',S.country||S.lang],
+  extra:[(S.rt1||S.rt2)?`المدة ${S.rt1||0}–${S.rt2||'∞'} د`:'الافتراضي',S.rt1||S.rt2],
+  w:[COMP.every(c=>S.w[c[0]]===c[2])?'الافتراضي':'معدّلة',!COMP.every(c=>S.w[c[0]]===c[2])],
+  src:[SRCS().every(s=>(S.sw[s.k]??s.w)===s.w)?'الافتراضي':'معدّلة',!SRCS().every(s=>(S.sw[s.k]??s.w)===s.w)]}}
+function buildFilters(){
+  const s=sums(),V=VOC(),G=DB.meta.genres;
+  const decs=[];for(let d=1920;d<=2020;d+=10)decs.push(d);
+  const groups=[...new Set(V.map(v=>v.grp))];
+  const cc={},lc={};films.forEach(f=>{if(f.c)cc[f.c]=(cc[f.c]||0)+1;if(f.l)lc[f.l]=(lc[f.l]||0)+1});
+  let h='';
+  h+=card('time','📅 المدة الزمنية',`<div class="row">من <input type="number" id="y1" value="${S.y1}"> إلى <input type="number" id="y2" value="${S.y2}"></div><div class="chips">${decs.map(d=>`<span class="chip" data-dec="${d}">${d===2020?'العشرينيات':String(d).slice(2)+'s'}</span>`).join('')}<span class="chip" data-dec="all">كل العصور</span></div><div class="hint">اكتب السنة نفسها في الخانتين لترى أفضل أفلام سنة واحدة.</div>`,...s.time);
+  h+=card('cmp','⚖️ طريقة المقارنة',`<div class="seg" data-seg="fair"><button data-v="1" class="${S.fair?'on':''}">منصف للعصور</button><button data-v="0" class="${!S.fair?'on':''}">مطلق</button></div><div class="hint">«منصف للعصور»: عند اختيار أكثر من عقد يُقاس كل فيلم أولًا بين أفلام عقده.</div>`,...s.cmp);
+  h+=card('gen','🎭 الأنواع',`<div class="seg" data-seg="gmode"><button data-v="any" class="${S.gmode==='any'?'on':''}">أيٌّ منها</button><button data-v="pri" class="${S.gmode==='pri'?'on':''}">بالأولوية</button><button data-v="all" class="${S.gmode==='all'?'on':''}">كلها معًا</button></div>${S.gmode==='pri'?`<div class="seg" data-seg="gdir"><button data-v="desc" class="${S.gdir==='desc'?'on':''}">تنازلي</button><button data-v="asc" class="${S.gdir==='asc'?'on':''}">تصاعدي</button></div>`:''}<div class="chips" id="gchips">${G.map(g=>{const k=S.inc.indexOf(g);return `<span class="chip ${k>=0?'inc':S.exc.includes(g)?'exc':''}" data-g="${g}">${S.gmode==='pri'&&k>=0?`<span class="pn">${k+1}</span>`:''}${GEN_AR[g]}</span>`}).join('')}</div><div class="hint">ضغطة: اختيار • ضغطتان: استبعاد • ثلاث: إلغاء</div>`,...s.gen);
+  h+=card('tags','🏔️ حسب مزاجي',`<input type="search" id="tagQ" placeholder="ابحث في الوسوم: ثلج، كوخ..." style="width:100%"><div class="seg" data-seg="tmode"><button data-v="any" class="${S.tmode==='any'?'on':''}">أيٌّ منها (الأكثر أولًا)</button><button data-v="all" class="${S.tmode==='all'?'on':''}">كلها معًا</button></div>${groups.map(gr=>{const vs=V.filter(v=>v.grp===gr);const n=vs.filter(v=>S.tags.includes(v.id)).length;return `<div class="card" data-sub="${gr}"><div class="ch"><span class="ar">◂</span><b>${gr}</b><span class="sm ${n?'act':''}">${n?n+' مختار':''}</span></div><div class="cb"><div class="chips">${vs.map(v=>`<span class="chip ${S.tags.includes(v.id)?'on':''}" data-tag="${v.id}">${v.e} ${v.n}</span>`).join('')}</div></div></div>`}).join('')}<div class="hint">الوسوم متوفرة لنحو 4,400 فيلم مشهور (من كلمات TMDB المفتاحية) ولكل الأفلام في الأجواء العامة المأخوذة من النوع. أضف وسومك لأي فيلم من نافذته.</div>`,...s.tags);
+  h+=card('fam','👨‍👩‍👧 الفلتر العائلي',`<div class="chips">${Object.entries(PRESETS).map(([k,p])=>`<span class="chip ${S.famPreset===k?'on':''}" data-preset="${k}">${p.name}</span>`).join('')}</div>${DB.meta.fam.map(c=>{const st=S.fam[c.id]||'any';return `<div class="tri"><span>${c.n}</span><div class="seg" data-fam="${c.id}"><button data-v="allow" class="${st==='allow'?'on':''}">✅</button><button data-v="block" class="${st==='block'?'on':''}">⛔</button><button data-v="any" class="${st==='any'?'on':''}">لا يهم</button></div></div>`}).join('')}<label class="row"><input type="checkbox" id="hideUnv" ${S.hideUnv?'checked':''}> إخفاء الأفلام غير المُتحقَّق منها</label><div class="hint">المصدر: درجة «الجنس والعري» في دليل الأهل بـIMDb وCommon Sense، وكلمات TMDB، وما تضيفه أنت من نافذة الفيلم. غياب المعلومة لا يعني أن الفيلم نظيف؛ تلك الأفلام تحمل علامة «غير مُتحقَّق».</div>`,...s.fam);
+  const lvSel=(k,n)=>`<div class="row"><span style="flex:1">${n}</span><select data-lv="${k}" style="width:150px"><option value="0" ${!S[k]?'selected':''}>الكل</option><option value="1" ${S[k]==1?'selected':''}>لا يوجد فقط</option><option value="2" ${S[k]==2?'selected':''}>حتى خفيف</option><option value="3" ${S[k]==3?'selected':''}>حتى متوسط</option></select></div>`;
+  h+=card('cont','🛡️ محتوى آخر',lvSel('vi','العنف')+lvSel('pr','الألفاظ')+lvSel('dr','المخدرات والتدخين')+lvSel('it','المشاهد المخيفة')+'<div class="hint">من تصويت مستخدمي IMDb. الفيلم الذي لا تصنيف له يمر.</div>',...s.cont);
+  h+=card('geo','🌍 البلد واللغة',`<select id="country"><option value="">كل البلدان</option>${Object.keys(cc).sort((a,b)=>cc[b]-cc[a]).map(c=>`<option value="${c}" ${S.country===c?'selected':''}>${cName(c)} (${cc[c]})</option>`).join('')}</select><div style="height:6px"></div><select id="lang"><option value="">كل اللغات</option>${Object.keys(lc).sort((a,b)=>lc[b]-lc[a]).map(l=>`<option value="${l}" ${S.lang===l?'selected':''}>${lName(l)} (${lc[l]})</option>`).join('')}</select><div class="hint">البلد معروف للأفلام الأشهر فقط؛ غيرها لا يظهر عند اختيار بلد.</div>`,...s.geo);
+  h+=card('extra','⏱️ المدة',`<div class="row">من <input type="number" id="rt1" value="${S.rt1}" placeholder="دقيقة"> إلى <input type="number" id="rt2" value="${S.rt2}" placeholder="دقيقة"></div>`,...s.extra);
+  h+=card('w','🧮 أوزان المعادلة',COMP.map(([k,n])=>`<div class="sl"><span>${n}</span><input type="range" min="0" max="60" value="${S.w[k]}" data-w="${k}"><b>${S.w[k]}</b></div>`).join('')+'<button class="lnk" data-wreset>الافتراضي</button>',...s.w);
+  h+=card('src','🌐 المصادر وأوزانها',SRCS().map(x=>`<div class="sl"><span>${esc(x.n)}<small>${esc(x.r)}${x.kind==='yearly'?' • سنوية':''}</small></span><input type="range" min="0" max="2" step="0.25" value="${S.sw[x.k]??x.w}" data-sw="${x.k}"><b>${S.sw[x.k]??x.w}</b></div>`).join('')+'<button class="lnk" data-sreset>الافتراضي</button><div class="hint">0 يلغي المصدر • 2 يضاعفه • القوائم السنوية لأفلام سنتها فقط.</div>',...s.src);
+  const box=$('filters');box.innerHTML=h;bindFilters(box);
+}
+function refreshCards(){const y=window.scrollY;buildFilters();window.scrollTo(0,y)}
+function bindFilters(box){
+  box.querySelectorAll('[data-card]>.ch').forEach(ch=>ch.onclick=e=>{if(e.target.dataset.clear)return;const id=ch.parentNode.dataset.card;OPEN=OPEN===id?null:id;box.querySelectorAll('[data-card]').forEach(c=>c.classList.toggle('open',c.dataset.card===OPEN))});
+  box.querySelectorAll('[data-sub]>.ch').forEach(ch=>ch.onclick=()=>{const c=ch.parentNode;const was=c.classList.contains('open');c.parentNode.querySelectorAll('[data-sub]').forEach(x=>x.classList.remove('open'));if(!was)c.classList.add('open')});
+  box.querySelectorAll('[data-clear]').forEach(b=>b.onclick=e=>{e.stopPropagation();clearCard(b.dataset.clear)});
+  const num=(id,k,d)=>{const el=box.querySelector('#'+id);if(el)el.onchange=()=>{S[k]=el.value===''?d:(isNaN(+el.value)?el.value:+el.value);if(k==='y1'||k==='y2')S[k]=+el.value||d;go();refreshCards()}};
+  num('y1','y1',DEF.y1);num('y2','y2',NOW);num('rt1','rt1','');num('rt2','rt2','');
+  box.querySelectorAll('[data-dec]').forEach(c=>c.onclick=()=>{const d=c.dataset.dec;if(d==='all'){S.y1=DEF.y1;S.y2=NOW}else{S.y1=+d;S.y2=Math.min(NOW,+d+9)}go();refreshCards()});
+  box.querySelectorAll('[data-seg]').forEach(sg=>sg.onclick=e=>{const v=e.target.dataset.v;if(v==null)return;const k=sg.dataset.seg;S[k]=k==='fair'?v==='1':v;go();refreshCards()});
+  box.querySelectorAll('[data-g]').forEach(c=>c.onclick=()=>{const g=c.dataset.g;if(S.inc.includes(g)){S.inc=S.inc.filter(x=>x!==g);S.exc.push(g)}else if(S.exc.includes(g)){S.exc=S.exc.filter(x=>x!==g)}else S.inc.push(g);go();refreshCards()});
+  box.querySelectorAll('[data-tag]').forEach(c=>c.onclick=()=>{const t=c.dataset.tag;S.tags=S.tags.includes(t)?S.tags.filter(x=>x!==t):S.tags.concat(t);go();refreshCards()});
+  const tq=box.querySelector('#tagQ');if(tq)tq.oninput=()=>{const v=tq.value.trim();box.querySelectorAll('[data-sub]').forEach(sub=>{let any=false;sub.querySelectorAll('[data-tag]').forEach(c=>{const V=vById()[c.dataset.tag];const ok=!v||(V.n+'|'+V.syn).includes(v);c.style.display=ok?'':'none';any=any||ok});sub.style.display=any?'':'none';sub.classList.toggle('open',!!v&&any)})};
+  box.querySelectorAll('[data-preset]').forEach(c=>c.onclick=()=>{const p=PRESETS[c.dataset.preset];S.famPreset=c.dataset.preset;DB.meta.fam.forEach(x=>S.fam[x.id]=p.v(x.id));go();refreshCards()});
+  box.querySelectorAll('[data-fam]').forEach(sg=>sg.onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.fam[sg.dataset.fam]=v;S.famPreset='custom';go();refreshCards()});
+  const hu=box.querySelector('#hideUnv');if(hu)hu.onchange=()=>{S.hideUnv=hu.checked;go();refreshCards()};
+  box.querySelectorAll('[data-lv]').forEach(s=>s.onchange=()=>{S[s.dataset.lv]=+s.value;go();refreshCards()});
+  ['country','lang'].forEach(k=>{const el=box.querySelector('#'+k);if(el)el.onchange=()=>{S[k]=el.value;go();refreshCards()}});
+  box.querySelectorAll('[data-w]').forEach(i=>i.oninput=()=>{S.w[i.dataset.w]=+i.value;i.nextElementSibling.textContent=i.value;go(true)});
+  box.querySelectorAll('[data-sw]').forEach(i=>i.oninput=()=>{S.sw[i.dataset.sw]=+i.value;i.nextElementSibling.textContent=i.value;go(true)});
+  const wr=box.querySelector('[data-wreset]');if(wr)wr.onclick=()=>{S.w=Object.assign({},DEF.w);go();refreshCards()};
+  const sr=box.querySelector('[data-sreset]');if(sr)sr.onclick=()=>{SRCS().forEach(x=>S.sw[x.k]=x.w);go();refreshCards()};
+}
+function clearCard(id){({time:()=>{S.y1=DEF.y1;S.y2=NOW},cmp:()=>S.fair=true,gen:()=>{S.inc=[];S.exc=[]},tags:()=>S.tags=[],fam:()=>{S.fam={};S.famPreset='any';S.hideUnv=false},cont:()=>['vi','pr','dr','it'].forEach(k=>S[k]=0),geo:()=>{S.country='';S.lang=''},extra:()=>{S.rt1='';S.rt2=''},w:()=>S.w=Object.assign({},DEF.w),src:()=>SRCS().forEach(x=>S.sw[x.k]=x.w)})[id]();go();refreshCards()}
+function renderActive(){const s=sums();const names={time:'📅',gen:'🎭',tags:'🏔️',fam:'👨‍👩‍👧',cont:'🛡️',geo:'🌍',extra:'⏱️',cmp:'⚖️',w:'🧮',src:'🌐'};
+  const act=Object.entries(s).filter(([k,v])=>v[1]);$('fBtn').textContent='⚙️ الفلاتر'+(act.length?` (${act.length})`:'');
+  $('active').innerHTML=act.map(([k,v])=>`<span class="pill">${names[k]} ${esc(v[0])}<button data-ac="${k}">✕</button></span>`).join('')+(act.length>1?'<button class="lnk" id="clrAll">مسح الكل</button>':'');
+  $('active').querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>clearCard(b.dataset.ac));const ca=$('clrAll');if(ca)ca.onclick=()=>{Object.keys(s).forEach(k=>{try{({time:1,cmp:1,gen:1,tags:1,fam:1,cont:1,geo:1,extra:1,w:1,src:1})[k]&&null}catch(e){}});['time','cmp','gen','tags','fam','cont','geo','extra','w','src'].forEach(k=>{const f={time:()=>{S.y1=DEF.y1;S.y2=NOW},cmp:()=>S.fair=true,gen:()=>{S.inc=[];S.exc=[]},tags:()=>S.tags=[],fam:()=>{S.fam={};S.famPreset='any';S.hideUnv=false},cont:()=>['vi','pr','dr','it'].forEach(k=>S[k]=0),geo:()=>{S.country='';S.lang=''},extra:()=>{S.rt1='';S.rt2=''},w:()=>S.w=Object.assign({},DEF.w),src:()=>SRCS().forEach(x=>S.sw[x.k]=x.w)};f[k]()});go();refreshCards()}}
+$('fBtn').onclick=()=>{const f=$('filters');f.style.display=f.style.display==='none'?'block':'none'};
+$('tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.tab=v;[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));go()};
+let qT;$('q').oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{Q=e.target.value.trim();go()},250)};
+
+/* ================= sheets ================= */
+let sy=0;
+function openSheet(html){sy=window.scrollY;$('sheet').innerHTML=html;$('ov').classList.add('show');$('sheet').scrollTop=0;$('sheet').querySelectorAll('.close').forEach(b=>b.onclick=closeSheet);
+  $('sheet').querySelectorAll('[data-card]>.ch, .card>.ch').forEach(ch=>{if(!ch.onclick)ch.onclick=()=>ch.parentNode.classList.toggle('open')});bindAI($('sheet'))}
+function closeSheet(){$('ov').classList.remove('show');window.scrollTo(0,sy)}
+$('ov').onclick=e=>{if(e.target.id==='ov')closeSheet()};
+const sec=(t,b,open)=>`<div class="card ${open?'open':''}"><div class="ch"><span class="ar">◂</span><b>${t}</b></div><div class="cb">${b}</div></div>`;
+function detail(f){const cs=consensus(f),V=vById();const crit=(DB.meta.critics.films||[]).find(c=>c[5]===f.id);
+  const famRows=DB.meta.fam.map(c=>{const s=famState(f,c.id);return `<tr><td>${c.n}</td><td>${{yes:'⚠️ موجود',likely:'⚠️ محتمل',no:'✔️ لا يوجد',unknown:'❔ غير معروف'}[s]}</td><td><button class="lnk" data-uf="${c.id}:1">موجود</button> · <button class="lnk" data-uf="${c.id}:0">لا يوجد</button></td></tr>`}).join('');
+  const ttl=encodeURIComponent(f.t+' '+f.y);
+  openSheet(`<div class="sh"><h2 dir="auto"><bdi>${esc(title(f))}</bdi></h2><button class="close">✕</button></div>
+  <div class="mt">${esc(f.t)} • ${f.y} • ⭐ ${f.r} من ${f.v.toLocaleString('ar')} صوت • ${cName(f.c)}</div><div style="margin:6px 0">${badges(f)} <b style="font-size:22px;color:var(--pri)">${(f._s??raw(f)).toFixed(1)}</b> <span class="hint">من 100</span></div>
+  ${f.tags.length?`<div class="chips" style="margin-bottom:8px">${f.tags.filter(t=>V[t]).map(t=>`<span class="b">${V[t].e} ${V[t].n}</span>`).join(' ')}</div>`:''}
+  ${sec('🧮 تفصيل الدرجة',`<div class="bars">${COMP.map(([k,n])=>`<div class="bl"><span>${n}</span><div class="bar"><i style="width:${f[k]}%"></i></div><b>${Math.round(f[k])}</b></div>`).join('')}</div>`)}
+  ${sec('👨‍👩‍👧 المحتوى العائلي',`<div class="kv"><div><span>الجنس والعري:</span> ${LV[f.sx]}</div><div><span>العنف:</span> ${LV[f.vi]}</div><div><span>الألفاظ:</span> ${LV[f.pr]}</div><div><span>المخيف:</span> ${LV[f.it]}</div></div><table style="margin-top:8px">${famRows}</table><div class="hint">«موجود/لا يوجد» يحفظ تصحيحك على جهازك ويدخل في الفلترة.</div><div class="btns"><button class="btn" data-ai="family" data-id="${f.id}">🤖 اسأل الذكاء الاصطناعي عن محتواه</button><a class="btn alt" target="_blank" href="https://www.imdb.com/title/tt${f.id}/parentalguide">دليل الأهل IMDb</a><a class="btn alt" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent('site:kids-in-mind.com '+f.t)}">Kids-in-Mind</a><a class="btn alt" target="_blank" href="https://www.commonsensemedia.org/search/${encodeURIComponent(f.t)}">Common Sense</a></div>`)}
+  ${sec('🌍 في قوائم الجمهور حول العالم',`<div class="kv"><div><span>الظهور:</span> ${cs.hit} من ${cs.app}</div><div><span>متوسط المركز:</span> ${cs.avg?cs.avg.toFixed(1):'—'}</div><div><span>أفضل مركز:</span> ${cs.best??'—'}</div><div><span>أسوأ مركز:</span> ${cs.worst??'—'}</div></div><div class="chips" style="margin-top:6px">${(f.regs||[]).map(([k,r])=>{const s=SRCS().find(x=>x.k===k);return s?`<span class="b">${esc(s.n)}: ${r}</span>`:''}).join(' ')}</div>${crit?`<div style="margin-top:8px"><span class="b c">للمقارنة: إجماع النقاد 2025 — المركز ${crit[0]} (${crit[2]} من 30 قائمة)</span></div>`:''}`)}
+  ${sec('ℹ️ معلومات',`<div class="kv"><div><span>اللغة:</span> ${lName(f.l)}</div><div><span>المدة:</span> ${f.rt?f.rt+' دقيقة':'—'}</div><div><span>الأنواع:</span> ${gList(f).map(g=>GEN_AR[g]).join('، ')}</div><div><span>الإخراج:</span> ${esc(f.d)||'—'}</div><div><span>ويكيبيديا:</span> ${f.sl?f.sl+' لغة':'—'}</div><div><span>مفضلة Letterboxd:</span> ${f.fan||'—'}</div></div><div class="row"><input type="text" id="myTag" placeholder="أضف وسمًا من القائمة، مثل: كوخ" style="flex:1"><button class="btn alt" id="addTag">أضف وسمًا</button></div>`)}
+  ${sec('🔗 روابط',`<div class="btns"><a class="btn alt" target="_blank" href="https://www.imdb.com/title/tt${f.id}/">IMDb</a><a class="btn alt" target="_blank" href="https://letterboxd.com/imdb/tt${f.id}/">Letterboxd</a><a class="btn alt" target="_blank" href="https://www.themoviedb.org/search?query=${encodeURIComponent(f.t)}">TMDB</a><a class="btn alt" target="_blank" href="https://www.justwatch.com/sa/search?q=${encodeURIComponent(f.t)}">أين أشاهده (JustWatch)</a><a class="btn alt" target="_blank" href="https://www.google.com/search?q=${ttl}+site:douban.com">Douban</a></div>`)}
+  <div class="btns"><button class="btn alt" id="simThis">🎯 أفلام تشبهه</button></div>`);
+  $('sheet').querySelectorAll('[data-uf]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.uf.split(':');USR.fam[f.id]=Object.assign(USR.fam[f.id]||{},{[k]:+v});store.set('usr',USR);go(true);detail(f);toast('حُفظ تصحيحك')});
+  $('addTag').onclick=()=>{const v=$('myTag').value.trim();const P=parseQuery(v);if(!P.tags.length){toast('لم أجد وسمًا بهذا الاسم');return}USR.tags[f.id]=[...new Set((USR.tags[f.id]||[]).concat(P.tags))];store.set('usr',USR);f.tags=[...new Set(f.tags.concat(P.tags))];toast('أُضيف الوسم');detail(f)};
+  $('simThis').onclick=()=>{closeSheet();const asp=window._simSel();SIM={ref:f,asp};$('descSm').textContent='يشبه: '+f.t;$('descSm').classList.add('act');go()};
+}
+
+/* ================= AI (copy prompt / paste answer / optional Gemini key) ================= */
+const AIS=[['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Gemini','https://gemini.google.com/app'],['Claude','https://claude.ai/new'],['ChatGPT','https://chatgpt.com/']];
+const tagIds=()=>VOC().map(v=>v.id+'='+v.n).join('، ');
+function prompt(kind,extra){const famIds=DB.meta.fam.map(c=>c.id+'='+c.n).join('، ');
+  const tail=`\n\nفي نهاية ردك ضع كتلة JSON واحدة فقط بين \`\`\`json و \`\`\` بالصيغة المطلوبة، وبعناوين الأفلام الأصلية بالإنجليزية وسنة الإصدار.`;
+  if(kind==='describe')return `أبحث عن أفلام بهذا الوصف (بالعربية): «${extra||Q||$('dText').value}».\nاقترح 20 فيلمًا تطابق الوصف قدر الإمكان، بما فيها الأفلام غير المشهورة من كل البلدان، ورتبها حسب تقييم الجمهور العادي (لا النقاد).${famActive()?'\nمهم: نريد أفلامًا مناسبة للعائلة، بلا مشاهد جنسية ولا عري (حتى صدر أو ظهر الرجل) ولا قبلات قدر الإمكان، واذكر أي تحفظ.':''}\nالصيغة: {"films":[{"title":"","year":0,"why":"سبب قصير بالعربية"}],"tags":[معرّفات الوسوم المناسبة للوصف من هذه القائمة فقط: ${tagIds()}]}`+tail;
+  if(kind==='similar'){const r=window._simRef();const asp=window._simSel().map(k=>ASP.find(a=>a[0]===k)[1]).join('، ');return `أريد أفلامًا تشبه فيلم «${r?r.t+' ('+r.y+')':extra}» من ناحية: ${asp}، بغض النظر عن باقي الجوانب.\nاقترح 20 فيلمًا مع سبب التشابه، ورتبها حسب تقييم الجمهور العادي.${famActive()?'\nنريدها مناسبة للعائلة بلا عري ولا مشاهد جنسية.':''}\nالصيغة: {"films":[{"title":"","year":0,"why":""}],"tags":[وسوم أجواء الفيلم الأصلي من هذه القائمة: ${tagIds()}]}`+tail}
+  if(kind==='family'){const f=byId[extra];return `أريد وصفًا دقيقًا وموضوعيًا لمحتوى فيلم «${f.t}» (${f.y}) من ناحية: ${famIds}.\nاعتمد على مصادر مثل IMDb Parents Guide وKids-in-Mind وCommon Sense Media وPlugged In وMovieguide، واذكر ما ظهر بالضبط (مثل رجل بلا قميص، قبلة عابرة) دون تفاصيل خادشة.\nالصيغة: {"family":[{"title":"${f.t}","year":${f.y},"flags":{${DB.meta.fam.map(c=>`"${c.id}":0 أو 1`).join(', ')}},"note":"ملخص بالعربية"}]}  (1 = موجود، 0 = غير موجود، واحذف المفتاح إن لم تكن متأكدًا)`+tail}
+  if(kind==='sites')return `ابحث عن مواقع ومنتديات ومصادر حديثة (عربية وعالمية) لتقييم الأفلام من الجمهور، أو لتقييمها عائليًا من ناحية المشاهد الخادشة والعري، أو طرق فلترة جديدة. استبعد هذه الموجودة عندي: ${LINKS.flatMap(s=>s[1].map(x=>x[0])).join('، ')}.\nالصيغة: {"sites":[{"name":"","url":"https://...","section":"عائلي أو جمهور أو اكتشاف أو أخرى","desc":"وصف قصير بالعربية"}]}`+tail;
+  if(kind==='list')return `أريد قائمة أفضل الأفلام حسب تقييم الجمهور (لا النقاد) في ${extra||'بلد أو موقع جمهور لم أضفه بعد (مثل elCinema أو Filmarks أو Watcha)'}، كما هي منشورة في ذلك الموقع، حتى 100 فيلم مرتبة.\nالصيغة: {"lists":[{"name":"اسم القائمة","region":"البلد","url":"رابطها","films":[{"title":"","year":0,"rank":1}]}]}`+tail;
+  if(kind==='tags')return `ضع وسوم أجواء ومكان وقصة لهذه الأفلام: ${extra||'(اكتب هنا أسماء أفلام)'}.\nاستعمل معرّفات هذه القائمة فقط: ${tagIds()}.\nالصيغة: {"tags":[{"title":"","year":0,"tags":["snow","cabin"]}]}`+tail;
+  return ''}
+function aiBox(kind,extra){const p=prompt(kind,extra);const key=store.get('gkey','');
+  return `<div class="card open"><div class="ch"><span class="ar">◂</span><b>🤖 خطوات الذكاء الاصطناعي</b></div><div class="cb">
+  <div class="btns"><button class="btn" data-copy>📋 انسخ طلبي</button>${AIS.map(a=>`<a class="btn alt" target="_blank" href="${a[1]}">↗️ ${a[0]}</a>`).join('')}${key?'<button class="btn" data-gem>⚡ اسأل Gemini بضغطة</button>':''}</div>
+  <details><summary class="hint">عرض الطلب</summary><textarea readonly id="pTxt">${esc(p)}</textarea></details>
+  <div class="hint">بعد أن يجيب، انسخ رده كاملًا والصقه هنا:</div><textarea id="ans" placeholder="الصق رد الذكاء الاصطناعي هنا"></textarea><div class="btns"><button class="btn" data-parse>📥 قراءة الجواب</button></div><div id="prev"></div></div></div>`}
+function bindAI(root){root.querySelectorAll('[data-ai]').forEach(b=>b.onclick=()=>aiSheet(b.dataset.ai,b.dataset.id))}
+function aiSheet(kind,extra){const T={describe:'افهم وصفي',similar:'اقترح أفلامًا مشابهة',family:'المحتوى العائلي للفيلم',sites:'مواقع وطرق جديدة',list:'قائمة جمهور جديدة',tags:'وسوم لأفلام'};
+  openSheet(`<div class="sh"><h2>🤖 ${T[kind]}</h2><button class="close">✕</button></div>${kind==='list'||kind==='tags'?`<input type="text" id="aiExtra" placeholder="${kind==='list'?'البلد أو الموقع، مثل: الجمهور المصري (elCinema)':'أسماء الأفلام'}" style="width:100%">`:''}${aiBox(kind,extra)}`);
+  const sh=$('sheet');const getP=()=>prompt(kind,(sh.querySelector('#aiExtra')||{}).value||extra);
+  const ex=sh.querySelector('#aiExtra');if(ex)ex.oninput=()=>sh.querySelector('#pTxt').value=getP();
+  sh.querySelector('[data-copy]').onclick=async()=>{try{await navigator.clipboard.writeText(getP());toast('نُسخ الطلب؛ الصقه في الذكاء الاصطناعي')}catch(e){sh.querySelector('details').open=true;sh.querySelector('#pTxt').select();toast('حدد النص وانسخه يدويًا')}};
+  sh.querySelector('[data-parse]').onclick=()=>parseAnswer(sh.querySelector('#ans').value,sh.querySelector('#prev'));
+  const g=sh.querySelector('[data-gem]');if(g)g.onclick=async()=>{g.textContent='... جارٍ السؤال';try{const key=store.get('gkey',''),model=store.get('gmodel','gemini-2.5-flash');const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:getP()}]}]})}).then(r=>r.json());const txt=r.candidates?.[0]?.content?.parts?.map(p=>p.text).join('')||JSON.stringify(r.error||r);sh.querySelector('#ans').value=txt;parseAnswer(txt,sh.querySelector('#prev'))}catch(e){toast('تعذّر الاتصال بـ Gemini')}g.textContent='⚡ اسأل Gemini بضغطة'}}
+function findFilm(t,y){const n=s=>String(s).toLowerCase().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'');const k=n(t);let best=null;
+  for(const f of films){if(n(f.t)===k||(AR[f.id]&&n(AR[f.id])===k)){if(!y||Math.abs(f.y-y)<=1){if(!best||f.v>best.v)best=f}}}return best}
+let PENDING=null;
+function parseAnswer(txt,box){let m=txt.match(/```json\s*([\s\S]*?)```/i);let js=m?m[1]:null;if(!js){const i=txt.indexOf('{'),j=txt.lastIndexOf('}');if(i>=0&&j>i)js=txt.slice(i,j+1)}
+  let d;try{d=JSON.parse(js)}catch(e){box.innerHTML='<div class="notice">لم أجد بيانات مفهومة في الجواب. تأكد أنك نسخت الرد كاملًا بما فيه كتلة JSON.</div>';return}
+  PENDING=d;let h='';
+  if(d.films){const ok=[],no=[];d.films.forEach(x=>{const f=findFilm(x.title,x.year);(f?ok:no).push([x,f])});
+    h+=`<h3>الأفلام المقترحة</h3><div class="list">${ok.map(([x,f])=>`<div class="it" data-fid="${f.id}"><div class="rk">${(raw(f)).toFixed(0)}</div><div><div class="tt">${esc(f.t)} (${f.y}) ${famActive()&&!famCheck(f).ok?'<span class="b w">⛔ لا يطابق فلترك العائلي</span>':''}</div><div class="why">${esc(x.why||'')}</div></div><div class="scr">⭐${f.r}</div></div>`).join('')||'<div class="empty">لا شيء منها في القاعدة</div>'}</div>`;
+    if(no.length)h+=sec(`اقتراحات من خارج القاعدة (${no.length})`,no.map(([x])=>`<div style="padding:4px 0">${esc(x.title)} (${x.year||'?'}) — <span class="hint">${esc(x.why||'')}</span> <a target="_blank" href="https://www.imdb.com/find/?q=${encodeURIComponent(x.title+' '+(x.year||''))}">IMDb</a></div>`).join(''))}
+  if(Array.isArray(d.tags)&&d.tags.length&&typeof d.tags[0]==='string'){const V=vById();const t=d.tags.filter(x=>V[x]);if(t.length)h+=`<div class="btns"><button class="btn alt" data-usetags="${t.join(',')}">استخدم هذه الوسوم: ${t.map(x=>V[x].e+' '+V[x].n).join(' + ')}</button></div>`}
+  if(Array.isArray(d.tags)&&d.tags.length&&typeof d.tags[0]==='object'){const r=d.tags.map(x=>[x,findFilm(x.title,x.year)]);h+=`<h3>وسوم الأفلام</h3>${r.map(([x,f])=>`<div>${f?'✔️':'❔ غير مطابق'} ${esc(x.title)}: ${(x.tags||[]).join('، ')}</div>`).join('')}<div class="btns"><button class="btn" data-addtags>أضف الوسوم للأفلام المطابقة</button></div>`}
+  if(d.family){const r=d.family.map(x=>[x,findFilm(x.title,x.year)]);h+=`<h3>المحتوى العائلي</h3>${r.map(([x,f])=>`<div>${f?'✔️':'❔ غير مطابق'} ${esc(x.title)}: ${Object.entries(x.flags||{}).map(([k,v])=>(DB.meta.fam.find(c=>c.id===k)||{n:k}).n+(v?' ⚠️':' ✔️')).join('، ')}<div class="hint">${esc(x.note||'')}</div></div>`).join('')}<div class="btns"><button class="btn" data-addfam>احفظها في الفلتر العائلي</button></div>`}
+  if(d.sites){h+=`<h3>مواقع جديدة</h3>${d.sites.map((s,i)=>`<label class="row"><input type="checkbox" checked data-si="${i}"> <b>${esc(s.name)}</b> <span class="hint">${esc(s.desc||'')}</span> ${/^https?:\/\//.test(s.url||'')?`<a target="_blank" href="${esc(s.url)}">الرابط</a>`:'<span class="b w">رابط غير صالح</span>'}</label>`).join('')}<div class="btns"><button class="btn" data-addsites>أضف المختار إلى دليل المواقع</button></div>`}
+  if(d.lists){h+=`<h3>قوائم جديدة</h3>${d.lists.map((l,i)=>{const mt=(l.films||[]).filter(x=>findFilm(x.title,x.year)).length;return `<label class="row"><input type="checkbox" checked data-li="${i}"> <b>${esc(l.name)}</b> (${esc(l.region||'')}) — طابق ${mt} من ${(l.films||[]).length}</label>`}).join('')}<div class="btns"><button class="btn" data-addlists>أضفها مصدرًا للترتيب (وزن ½)</button></div>`}
+  box.innerHTML=h||'<div class="notice">الجواب مفهوم لكنه لا يحتوي بيانات يمكن إضافتها.</div>';
+  box.querySelectorAll('.card>.ch').forEach(ch=>ch.onclick=()=>ch.parentNode.classList.toggle('open'));
+  box.querySelectorAll('[data-fid]').forEach(n=>n.onclick=()=>detail(byId[n.dataset.fid]));
+  const ut=box.querySelector('[data-usetags]');if(ut)ut.onclick=()=>{S.tags=ut.dataset.usetags.split(',');S.tmode='any';closeSheet();go();refreshCards()};
+  const at=box.querySelector('[data-addtags]');if(at)at.onclick=()=>{let n=0;d.tags.forEach(x=>{const f=findFilm(x.title,x.year);const V=vById();const t=(x.tags||[]).filter(y=>V[y]);if(f&&t.length){USR.tags[f.id]=[...new Set((USR.tags[f.id]||[]).concat(t))];f.tags=[...new Set(f.tags.concat(t))];n++}});store.set('usr',USR);toast(`أُضيفت وسوم ${n} فيلم`);go(true)};
+  const af=box.querySelector('[data-addfam]');if(af)af.onclick=()=>{let n=0;d.family.forEach(x=>{const f=findFilm(x.title,x.year);if(f){USR.fam[f.id]=Object.assign(USR.fam[f.id]||{},x.flags||{});n++}});store.set('usr',USR);toast(`حُفظ محتوى ${n} فيلم`);go(true)};
+  const as=box.querySelector('[data-addsites]');if(as)as.onclick=()=>{box.querySelectorAll('[data-si]:checked').forEach(c=>{const s=d.sites[+c.dataset.si];if(/^https?:\/\//.test(s.url||''))USR.sites.push(Object.assign({date:new Date().toLocaleDateString('en-CA')},s))});store.set('usr',USR);toast('أُضيفت المواقع إلى «مضاف حديثًا»')};
+  const al=box.querySelector('[data-addlists]');if(al)al.onclick=()=>{box.querySelectorAll('[data-li]:checked').forEach(c=>{const l=d.lists[+c.dataset.li];const items=[];(l.films||[]).forEach((x,i)=>{const f=findFilm(x.title,x.year);if(f)items.push([f.id,x.rank||i+1])});const id=Date.now().toString(36)+c.dataset.li;USR.lists.push({id,name:l.name,region:l.region,url:l.url,w:.5,date:new Date().toLocaleDateString('en-CA'),items});S.sw['u_'+id]=.5});store.set('usr',USR);applyUser();go();refreshCards();toast('أُضيفت القائمة مصدرًا جديدًا')};
+}
+
+/* ================= menu pages ================= */
+const LINKS=[
+ ['👨‍👩‍👧 التقييم العائلي والمحتوى الخادش',[['دليل الأهل في IMDb','https://www.imdb.com/','درجة لكل فئة وأوصاف للمشاهد يكتبها المستخدمون (من صفحة الفيلم ← Parents guide)'],['Kids-in-Mind','https://kids-in-mind.com/','درجة 0–10 للجنس والعري مع وصف تفصيلي لكل مشهد'],['Common Sense Media','https://www.commonsensemedia.org/','العمر المناسب ودرجات لكل نوع محتوى'],['Plugged In','https://www.pluggedin.com/','قسم للمحتوى الجنسي والرومانسي في كل مراجعة'],['Movieguide','https://www.movieguide.org/','تقييم للألفاظ والعنف والعري والجنس'],['Parent Previews','https://parentpreviews.com/','تقديرات بالحروف لكل فئة'],['Does the Dog Die','https://www.doesthedogdie.com/','تنبيهات بتصويت المستخدمين منها «هل فيه محتوى جنسي؟»'],['Raising Children','https://raisingchildren.net.au/','مراجعات للأطفال مع العري والمراجع الجنسية'],['VidAngel','https://www.vidangel.com/','تخطّي المشاهد غير المرغوبة أثناء المشاهدة'],['ClearPlay','https://www.clearplay.com/','فلترة المشاهد أثناء البث']]],
+ ['🏛️ التصنيف العمري الرسمي',[['الهيئة العامة لتنظيم الإعلام (السعودية)','https://gmedia.gov.sa/','التصنيف السعودي G وPG وPG12 وPG15 وR15 وR18'],['MPA — filmratings.com','https://www.filmratings.com/','التصنيف الأمريكي وأوصافه'],['BBFC','https://www.bbfc.co.uk/','التصنيف البريطاني مع شرح المحتوى']]],
+ ['⭐ تقييمات الجمهور حول العالم',[['IMDb','https://www.imdb.com/','عالمي'],['Letterboxd','https://letterboxd.com/','عالمي (جمهور شاب)'],['TMDB','https://www.themoviedb.org/','عالمي'],['Douban','https://movie.douban.com/top250','الصين'],['Kinopoisk','https://www.kinopoisk.ru/lists/movies/top250/','روسيا'],['FilmAffinity','https://www.filmaffinity.com/','إسبانيا'],['Filmweb','https://www.filmweb.pl/','بولندا'],['ČSFD','https://www.csfd.cz/','التشيك'],['AlloCiné','https://www.allocine.fr/film/meilleurs/','فرنسا'],['SensCritique','https://www.senscritique.com/','فرنسا'],['SensaCine','https://www.sensacine.com/','إسبانيا والمكسيك'],['Beyazperde','https://www.beyazperde.com/','تركيا'],['elCinema','https://elcinema.com/','العالم العربي'],['Filmarks','https://filmarks.com/','اليابان'],['Watcha Pedia','https://pedia.watcha.com/','كوريا']]],
+ ['🔎 الاكتشاف والوسوم',[['TMDB — الكلمات المفتاحية','https://www.themoviedb.org/','وسوم القصة لكل فيلم'],['MovieLens','https://movielens.org/','ترشيحات ووسوم مجتمعية'],['Letterboxd — المواضيع','https://letterboxd.com/','أجواء ومواضيع كل فيلم'],['Taste.io','https://www.taste.io/','ترشيح حسب ذوقك']]],
+ ['🎓 للمقارنة: النقاد',[['Rotten Tomatoes','https://www.rottentomatoes.com/',''],['Metacritic','https://www.metacritic.com/',''],['Sight and Sound','https://www.bfi.org.uk/sight-and-sound',''],['Year End Lists','https://www.yearendlists.com/','مصدر ملف إجماع النقاد']]],
+ ['📺 أين أشاهد الفيلم؟',[['JustWatch السعودية','https://www.justwatch.com/sa','المنصات المتاحة لكل فيلم في السعودية']]]];
+function linksPage(){const user=USR.sites.length?sec(`🆕 مضاف حديثًا (${USR.sites.length})`,USR.sites.map((s,i)=>`<div style="padding:5px 0"><a target="_blank" href="${esc(s.url)}">${esc(s.name)}</a> <span class="b c">مضاف بالذكاء الاصطناعي ${esc(s.date||'')}</span><div class="hint">${esc(s.desc||'')}</div><button class="lnk" data-delsite="${i}">حذف</button></div>`).join(''),true):'';
+  openSheet(`<div class="sh"><h2>🔗 دليل المواقع</h2><button class="close">✕</button></div><input type="search" id="lq" placeholder="ابحث في المواقع" style="width:100%;margin-bottom:8px">${user}${LINKS.map(([t,ls])=>sec(t,ls.map(l=>`<div class="lk" style="padding:5px 0"><a target="_blank" href="${l[1]}">${l[0]}</a><div class="hint">${l[2]}</div></div>`).join(''))).join('')}<div class="btns"><button class="btn" data-ai="sites">🤖 ابحث عن مواقع جديدة</button></div>`);
+  $('lq').oninput=()=>{const v=$('lq').value.trim().toLowerCase();$('sheet').querySelectorAll('.card').forEach(c=>{let any=false;c.querySelectorAll('.lk').forEach(l=>{const ok=!v||l.textContent.toLowerCase().includes(v);l.style.display=ok?'':'none';any=any||ok});c.style.display=any||!c.querySelector('.lk')?'':'none';c.classList.toggle('open',!!v&&any)})};
+  $('sheet').querySelectorAll('[data-delsite]').forEach(b=>b.onclick=()=>{USR.sites.splice(+b.dataset.delsite,1);store.set('usr',USR);linksPage()})}
+function updatesPage(){openSheet(`<div class="sh"><h2>🔄 التحديثات والإضافات</h2><button class="close">✕</button></div>
+  <div class="hint">اختر ما تريد البحث عنه. يجهّز التطبيق الطلب، فتلصقه في أي ذكاء اصطناعي، ثم تلصق جوابه هنا لتراجعه قبل الإضافة.</div>
+  <div class="btns"><button class="btn" data-ai="sites">🌐 مواقع وطرق فلترة جديدة</button><button class="btn" data-ai="list">📋 قائمة جمهور جديدة</button><button class="btn" data-ai="tags">🏷️ وسوم لأفلام</button></div>
+  ${sec(`📦 ما أضفته (${USR.lists.length} قائمة • ${USR.sites.length} موقع • ${Object.keys(USR.tags).length} فيلم بوسوم • ${Object.keys(USR.fam).length} فيلم بمحتوى عائلي)`,`${USR.lists.map((l,i)=>`<div class="row"><b>${esc(l.name)}</b> <span class="b c">${esc(l.date||'')}</span> <span class="hint">${l.items.length} فيلم</span> <button class="lnk" data-dellist="${i}">حذف</button></div>`).join('')||'<div class="hint">لا قوائم مضافة.</div>'}<div class="btns"><button class="btn alt" id="exp">⬇️ تصدير إضافاتي</button><label class="btn alt">⬆️ استيراد<input type="file" id="imp" accept=".json" hidden></label></div><div class="hint">انقل الملف المصدَّر إلى جوالات العائلة واستورده هناك.</div>`)}
+  ${sec('🆕 إصدار التطبيق',`<div class="hint">الإصدار الحالي ${APP_VER}. التحديثات تصل تلقائيًا عبر الإنترنت، وتظهر رسالة عند توفر إصدار جديد.</div><button class="btn alt" id="chk">ابحث عن إصدار جديد الآن</button>`)}`);
+  $('sheet').querySelectorAll('[data-dellist]').forEach(b=>b.onclick=()=>{const l=USR.lists.splice(+b.dataset.dellist,1)[0];films.forEach(f=>f.regs=f.regs.filter(r=>r[0]!=='u_'+l.id));store.set('usr',USR);go();refreshCards();updatesPage()});
+  $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(USR)],{type:'application/json'}));a.download='aeea-movies-additions.json';a.click()};
+  $('imp').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());['lists','sites'].forEach(k=>USR[k]=USR[k].concat(d[k]||[]));['fam','tags'].forEach(k=>Object.assign(USR[k],d[k]||{}));store.set('usr',USR);location.reload()}catch(err){toast('الملف غير صالح')}};
+  $('chk').onclick=()=>{if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>{if(r){r.update();toast('جارٍ الفحص...')}else toast('متاح بعد التثبيت')})}}
+function howPage(){openSheet(`<div class="sh"><h2>❓ كيف يُحسب الترتيب؟</h2><button class="close">✕</button></div>
+  ${sec('ما الدرجة؟','متوسط موزون لخمسة مكونات (تعدّل أوزانها من الفلاتر): تقييم الجمهور 45، إجماع الثقافات 20، المفضلة الشخصية 10، اختبار الزمن 10، الحديث الشعبي 15.')}
+  ${sec('تقييم الجمهور','تقييم مستخدمي IMDb بعد تصحيحه بعدد الأصوات، ثم ترتيب مئوي بين كل الأفلام.')}
+  ${sec('إجماع الثقافات (معادلة الغياب)','قوائم الجمهور في الصين وروسيا وبولندا وإسبانيا وفرنسا وتركيا وLetterboxd وقوائم سنوية. مركز الفيلم يبقى كما هو، والغائب عن قائمة طولها K يأخذ (K+1+U)÷2، حيث U = 500 لقوائم كل العصور و100 للسنوية.')}
+  ${sec('المفضلة واختبار الزمن والحديث الشعبي','المفضلة: قائمة الأكثر تفضيلًا في Letterboxd بوزن صغير. الزمن: الفيلم يأخذ نقاطه كاملة بعد 15 سنة، وأفلام آخر 3 سنوات «مبدئية». الحديث الشعبي: عدد لغات ويكيبيديا مع حجم المقيّمين.')}
+  ${sec('الجواهر المخفية','أفلام تقييمها 7.3 فأكثر وأصواتها بين 3 و40 ألفًا: تأخذ نقاطًا لارتفاع تقييمها مقارنة بعقدها، ولقلة شهرتها، ولظهورها في قوائم جمهور محلية. يُخفَّض وزن الأفلام ذات التقييم 9+ بأصوات قليلة لاحتمال التصويت الموجّه.')}
+  ${sec('البحث الذكي والتشابه','يفهم الكلمات العربية ومرادفاتها ويحولها إلى وسوم. النتائج: ما يطابق كل الكلمات أولًا ثم الأقرب. إن لم يجد ضمن فلاترك يبحث في كل الأفلام (مع إبقاء الفلتر العائلي). «يشبه فيلم» يقارن الوسوم في النواحي التي تختارها.')}
+  ${sec('حدود البيانات','وسوم الأجواء من كلمات TMDB المفتاحية لنحو 4,400 فيلم مشهور. «كل الأفلام» من بيانات IMDb حتى يناير 2023 للأفلام غير المشهورة، وبيانات 2026 للمشهورة. المحتوى العائلي التفصيلي يُستكمل بما تضيفه أنت والذكاء الاصطناعي.')}`)}
+function settingsPage(){openSheet(`<div class="sh"><h2>⚙️ الإعدادات</h2><button class="close">✕</button></div>
+  ${sec('🔤 أسماء الأفلام',`<label class="row"><input type="checkbox" id="sAr" ${S.showAr?'checked':''}> عرض الأسماء العربية (تُجلب من ويكيبيديا عند الاتصال وتُحفظ)</label>`,true)}
+  ${sec('⚡ مفتاح Gemini (اختياري)',`<div class="hint">ليس ضروريًا؛ كل الميزات تعمل بالنسخ واللصق. إن وضعت مفتاحك المجاني من Google AI Studio يظهر زر «اسأل Gemini بضغطة». يُحفظ على جهازك فقط.</div><input type="text" id="gk" value="${esc(store.get('gkey',''))}" placeholder="مفتاح Gemini" style="width:100%"><input type="text" id="gm" value="${esc(store.get('gmodel','gemini-2.5-flash'))}" style="width:100%;margin-top:6px"><button class="btn" id="gsave" style="margin-top:6px">حفظ</button>`)}
+  ${sec('♻️ إعادة الضبط',`<button class="btn alt" id="rst">إرجاع كل الفلاتر للافتراضي</button>`)}`);
+  $('sAr').onchange=()=>{S.showAr=$('sAr').checked;go(true)};$('gsave').onclick=()=>{store.set('gkey',$('gk').value.trim());store.set('gmodel',$('gm').value.trim()||'gemini-2.5-flash');toast('حُفظ')};
+  $('rst').onclick=()=>{S=Object.assign({},DEF,{sw:{}});DB.meta.sources.forEach(s=>S.sw[s.k]=s.w);go();refreshCards();toast('تمت إعادة الضبط')}}
+function sourcesPage(){openSheet(`<div class="sh"><h2>📚 المصادر</h2><button class="close">✕</button></div><table><tr><th>المصدر</th><th>المنطقة</th><th>K</th><th>التاريخ</th></tr>${SRCS().map(s=>`<tr><td>${s.url?`<a target="_blank" href="${esc(s.url)}">${esc(s.n)}</a>`:esc(s.n)}</td><td>${esc(s.r)}</td><td>${s.K}</td><td>${esc(s.date||'')}</td></tr>`).join('')}</table><div class="hint" style="margin-top:8px">أيضًا: IMDb (تقييمات 2026 للأشهر، و2023 للباقي)، دليل الأهل في IMDb، Common Sense Media، TMDB (الكلمات المفتاحية)، Wikidata (البلد واللغة)، وملف إجماع النقاد 2025 للمقارنة فقط.</div>`)}
+$('menuBtn').onclick=()=>openSheet(`<div class="sh"><h2>القائمة</h2><button class="close">✕</button></div><div class="btns" style="flex-direction:column">${[['🔗 دليل المواقع',linksPage],['🔄 التحديثات والإضافات',updatesPage],['📚 المصادر',sourcesPage],['❓ كيف يُحسب الترتيب؟',howPage],['⚙️ الإعدادات',settingsPage]].map((m,i)=>`<button class="btn alt" data-m="${i}" style="text-align:right">${m[0]}</button>`).join('')}</div><div class="hint" style="text-align:center;margin-top:10px">AboEliasEduApps-AEEA • الإصدار ${APP_VER}</div>`)||$('sheet').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>[linksPage,updatesPage,sourcesPage,howPage,settingsPage][+b.dataset.m]());
+
+/* ================= Wikidata: Arabic titles + missing countries ================= */
+let wdBusy=false;
+async function fetchWD(list){if(wdBusy)return;const need=list.filter(f=>!(f.id in AR)).slice(0,150);if(!need.length)return;wdBusy=true;
+  try{const vals=need.map(f=>'"tt'+f.id+'"').join(' ');const q=`SELECT ?i (SAMPLE(?l) AS ?a) (SAMPLE(?cc) AS ?c) WHERE{VALUES ?i{${vals}} ?x wdt:P345 ?i. OPTIONAL{?x rdfs:label ?l FILTER(lang(?l)="ar")} OPTIONAL{?x wdt:P495 ?co. ?co wdt:P297 ?cc}} GROUP BY ?i`;
+    const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q)).then(r=>r.json());need.forEach(f=>AR[f.id]='');
+    r.results.bindings.forEach(b=>{const id=b.i.value.slice(2);if(b.a)AR[id]=b.a.value;if(b.c&&byId[id]&&!byId[id].c)byId[id].c=b.c.value});store.set('ar',AR);wdBusy=false;render()}catch(e){wdBusy=false}}
+
+/* ================= PWA ================= */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const t=$('toast');t.innerHTML='يتوفر إصدار جديد <button class="btn" style="padding:4px 10px;margin-inline-start:8px" onclick="location.reload()">تحديث</button>';t.style.display='block'}})})})}
+load().catch(e=>{document.querySelector('main').innerHTML='<div class="empty">تعذّر تحميل البيانات. افتح التطبيق مرة بالإنترنت ليُحفظ على جهازك.</div>'});
+}
+</script>
+</body>
+</html>

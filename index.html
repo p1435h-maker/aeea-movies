@@ -110,7 +110,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 30px}foo
 <body>
 <header><div class="hw">
   <div class="logo">🎬</div>
-  <div><h1>أفلام بعيون الجمهور</h1><div class="sig">AboEliasEduApps-AEEA • <span id="ver">الإصدار 2.0</span></div></div>
+  <div><h1>أفلام بعيون الجمهور</h1><div class="sig">AboEliasEduApps-AEEA • <span id="ver">الإصدار 2.0.1</span></div></div>
   <div class="hb"><button class="ib" id="menuBtn">☰ القائمة</button></div>
 </div></header>
 
@@ -150,7 +150,7 @@ let DB, F, films=[], byId={};
 const GEN_AR={Action:'أكشن',Adventure:'مغامرة',Animation:'رسوم متحركة',Biography:'سيرة ذاتية',Comedy:'كوميديا',Crime:'جريمة',Documentary:'وثائقي',Drama:'دراما',Family:'عائلي',Fantasy:'فانتازيا','Film-Noir':'نوار',History:'تاريخي',Horror:'رعب',Music:'موسيقي',Musical:'استعراضي',Mystery:'غموض',Romance:'رومانسي','Sci-Fi':'خيال علمي',Sport:'رياضي',Thriller:'إثارة',War:'حرب',Western:'غرب أمريكي'};
 const LV={0:'غير معروف',1:'لا يوجد',2:'خفيف',3:'متوسط',4:'شديد'};
 const COMP=[['A','تقييم الجمهور',45],['B','إجماع الثقافات',20],['C','المفضلة الشخصية',10],['D','اختبار الزمن',10],['E','الحديث الشعبي',15]];
-const NOW=2026;const APP_VER='2.0';
+const NOW=2026;const APP_VER='2.0.1';
 let RN,LN;try{RN=new Intl.DisplayNames(['ar'],{type:'region'});LN=new Intl.DisplayNames(['ar'],{type:'language'})}catch(e){}
 const cName=c=>c==='SU'?'الاتحاد السوفيتي':c?(RN?RN.of(c):c):'غير معروف';
 const lName=l=>l?(LN?LN.of(l):l):'غير معروفة';
@@ -167,14 +167,14 @@ const save=()=>store.set('state',S);
 
 /* ================= load ================= */
 async function load(){
-  if(window.EMBED){DB=window.EMBED}else{const r=await fetch('data.json');DB=await r.json()}
+  if(window.EMBED){DB=window.EMBED}else{let r;try{r=await fetch('data.json',{cache:'no-cache'})}catch(e){throw new Error('net')}if(!r.ok)throw new Error('missing');DB=await r.json()}
   F=DB.meta.fields;
   films=DB.films.map(a=>{const o={};F.forEach((f,i)=>o[f]=a[i]);byId[o.id]=o;return o});
   DB.meta.sources.forEach(s=>{if(!(s.k in S.sw))S.sw[s.k]=s.w});
   USR.lists.forEach(l=>{if(!(('u_'+l.id) in S.sw))S.sw['u_'+l.id]=l.w??0.5});
   applyUser();
   $('dbInfo').textContent=`${films.length.toLocaleString('ar')} فيلم • تحديث البيانات ${DB.meta.built} • الإصدار ${APP_VER}`;
-  buildFilters();buildSim();go();
+  buildFilters();buildSim();go();bindAI(document.querySelector('main'));
 }
 function applyUser(){
   USR.lists.forEach(l=>l.items.forEach(([id,rk])=>{const f=byId[id];if(f&&!f.regs.some(r=>r[0]==='u_'+l.id))f.regs.push(['u_'+l.id,rk])}));
@@ -205,14 +205,22 @@ function famCheck(f){let unk=0,bad=[];for(const c of DB.meta.fam){const st=S.fam
 const famActive=()=>DB.meta.fam.some(c=>S.fam[c.id]==='block');
 
 /* ================= query parsing ================= */
-function parseQuery(text){
-  const t=' '+text.replace(/[+،,]/g,' ').replace(/\s+/g,' ').trim()+' ';const tags=new Set(),gens=new Set();let rest=t;
-  const syn=[];VOC().forEach(v=>(v.syn+'|'+v.n).split('|').forEach(s=>s&&syn.push([s.trim(),'t',v.id])));
-  Object.entries(GEN_AR).forEach(([g,a])=>syn.push([a,'g',g]));
-  syn.sort((a,b)=>b[0].length-a[0].length);
-  for(const[s,kind,id]of syn){const re=new RegExp('(^|\\s|ال)'+s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\s|$)');if(re.test(rest)){kind==='t'?tags.add(id):gens.add(id);rest=rest.replace(re,' ')}}
-  const words=rest.split(/\s+/).filter(w=>w.length>1&&!/^(فيلم|أفلام|افلام|عن|في|مع|من|على|و|او|أو|يكون|اريد|أريد|شخص)$/.test(w));
-  return{tags:[...tags],gens:[...gens],words}}
+const NORM=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').toLowerCase().trim();
+function STEM(w){w=NORM(w);for(const p of['وال','بال','فال','كال','لل','ال','و','ب','ف','ل'])if(w.startsWith(p)&&w.length-p.length>=3){w=w.slice(p.length);break}
+  for(const x of['هما','ها','هم','ات','ين','ون','ان','يه','ه','ي'])if(w.endsWith(x)&&w.length-x.length>=3){w=w.slice(0,-x.length);break}return w}
+const STOP=new Set(['فيلم','افلام','فلم','عن','في','مع','من','علي','على','او','يكون','اريد','ابي','ابغي','ابغى','شخص','فيه','فيها','الذي','التي','يعني','مثل','جدا','كثير','لي','انا','وهو','وهي','هو','هي','عند','بين','الي','الى','اي','و']);
+let SYN=null;
+function buildSyn(){SYN=[];VOC().forEach(v=>(v.syn+'|'+v.n).split('|').forEach(x=>x.trim()&&SYN.push([x.trim(),'t',v.id])));Object.entries(GEN_AR).forEach(([g,a])=>SYN.push([a,'g',g]));
+  SYN=SYN.map(([x,k,id])=>{const ws=NORM(x).split(/\s+/);return{ws,st:ws.map(STEM),k,id,n:ws.length}}).sort((a,b)=>b.n-a.n)}
+function parseQuery(text){if(!SYN)buildSyn();
+  const toks=NORM(text).replace(/[+،,.!؟?]/g,' ').split(/\s+/).filter(Boolean).map(w=>({w,st:STEM(w),used:false}));
+  const tags=new Set(),gens=new Set();
+  const eq=(a,b)=>a===b||(a.length>=4&&b.length>=4&&(a.startsWith(b)||b.startsWith(a)));
+  for(const sy of SYN){for(let i=0;i+sy.n<=toks.length;i++){let ok=true;for(let j=0;j<sy.n;j++){const t=toks[i+j];if(t.used||!eq(t.st,sy.st[j])){ok=false;break}}
+    if(ok){for(let j=0;j<sy.n;j++)toks[i+j].used=true;sy.k==='t'?tags.add(sy.id):gens.add(sy.id)}}}
+  const left=toks.filter(t=>!t.used&&t.w.length>1&&!STOP.has(t.w)&&!STOP.has(t.st)).map(t=>t.w);
+  const matched=tags.size+gens.size;
+  return{tags:[...tags],gens:[...gens],words:matched?[]:left,unk:matched?left:[]}}
 
 /* ================= main compute ================= */
 let LIST=[],TIER=false,TC={};
@@ -263,9 +271,10 @@ function compute(){
 }
 function noResults(){const q=encodeURIComponent(Q);return `<div class="notice">لم أجد أفلامًا بهذه الكلمات حتى في كل الأفلام.<div class="btns"><button class="btn" data-ai="describe">🤖 اسأل الذكاء الاصطناعي</button><a class="btn alt" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent('فيلم '+Q)}">ابحث في جوجل</a><a class="btn alt" target="_blank" href="https://www.themoviedb.org/search?query=${q}">ابحث في TMDB</a></div></div>`}
 function renderUnderstood(P){const u=$('understood');if(!P){u.innerHTML='';return}const V=vById();
-  u.innerHTML='فهمت: '+P.tags.map(t=>`<span class="pill">${V[t].e} ${V[t].n}<button data-rm="t:${t}">✕</button></span>`).join('')+P.gens.map(g=>`<span class="pill">${GEN_AR[g]}<button data-rm="g:${g}">✕</button></span>`).join('')+(P.words.length?`<span class="pill">🔤 «${esc(P.words.join(' '))}» في الاسم<button data-rm="w:">✕</button></span>`:'')+(!P.tags.length&&!P.gens.length&&!P.words.length?'<span class="hint">لا شيء</span>':'');
+  u.innerHTML='فهمت: '+P.tags.map(t=>`<span class="pill">${V[t].e} ${V[t].n}<button data-rm="t:${t}">✕</button></span>`).join('')+P.gens.map(g=>`<span class="pill">${GEN_AR[g]}<button data-rm="g:${g}">✕</button></span>`).join('')+(P.words.length?`<span class="pill">🔤 «${esc(P.words.join(' '))}» في الاسم<button data-rm="w:">✕</button></span>`:'')+(P.unk&&P.unk.length?`<span class="hint">لم أفهم: ${esc(P.unk.join('، '))}</span>`:'')+(!P.tags.length&&!P.gens.length&&!P.words.length?'<span class="hint">لا شيء</span>':'');
   u.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.rm.split(':');const V2=vById();let q=Q;
-    if(k==='t'){(V2[v].syn+'|'+V2[v].n).split('|').forEach(s=>q=q.replace(s,''))}else if(k==='g'){q=q.replace(GEN_AR[v],'')}else{P.words.forEach(w=>q=q.replace(w,''))}
+    const drop=new Set((k==='t'?(V2[v].syn+'|'+V2[v].n).split('|'):k==='g'?[GEN_AR[v]]:P.words).flatMap(x=>NORM(x).split(/\s+/)).map(STEM));
+    q=q.split(/\s+/).filter(w=>!drop.has(STEM(w))).join(' ')
     Q=q.replace(/\s*\+\s*\+/g,' + ').trim();$('q').value=Q;go()})}
 
 /* ================= similarity ================= */
@@ -289,11 +298,11 @@ function buildSim(){const box=$('simAsp');let sel=ASP.filter(a=>a[2]).map(a=>a[0
   lst.onclick=e=>{const id=e.target.dataset.id;if(!id)return;ref=byId[id];inp.value=ref.t+' ('+ref.y+')';lst.style.display='none'};
   $('simGo').onclick=()=>{if(!ref){toast('اختر الفيلم من القائمة أولًا');return}
     const V=vById();const rt=ref.tags.filter(t=>V[t]);if(!rt.length&&sel.some(k=>['env','mood','rel','story'].includes(k)))toast('هذا الفيلم ليس له وسوم أجواء كافية؛ جرّب زر الذكاء الاصطناعي');
-    SIM={ref,asp:sel.slice()};$('descSm').textContent='يشبه: '+ref.t;$('descSm').classList.add('act');go()};
+    SIM={ref,asp:sel.slice()};$('descSm').textContent='يشبه: '+ref.t;$('descSm').classList.add('act');go();toResults()};
   $('simClear').onclick=()=>{SIM=null;$('descSm').textContent='وصف حر، أو «يشبه فيلم...»';$('descSm').classList.remove('act');go()};
   window._simRef=()=>ref;window._simSel=()=>sel;
   $('dmode').onclick=e=>{const v=e.target.dataset.v;if(!v)return;[...$('dmode').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('dFree').style.display=v==='free'?'':'none';$('dSim').style.display=v==='sim'?'':'none'};
-  $('dGo').onclick=()=>{Q=$('dText').value.trim();$('q').value=Q;go()};
+  $('dGo').onclick=()=>{Q=$('dText').value.trim();$('q').value=Q;go();toResults()};
   $('descCard').querySelector('.ch').onclick=()=>$('descCard').classList.toggle('open');
 }
 
@@ -315,6 +324,7 @@ function render(){
   if(S.showAr)fetchWD(LIST.slice(0,SHOWN));
 }
 function go(keep){if(!keep)SHOWN=60;compute();render();renderActive();save()}
+function toResults(){$('filters').style.display='none';$('descCard').classList.remove('open');const el=$('count');window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-70)}
 $('more').onclick=()=>{SHOWN+=60;render()};
 
 /* ================= filter cards ================= */
@@ -378,7 +388,8 @@ function renderActive(){const s=sums();const names={time:'📅',gen:'🎭',tags:
   $('active').querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>clearCard(b.dataset.ac));const ca=$('clrAll');if(ca)ca.onclick=()=>{Object.keys(s).forEach(k=>{try{({time:1,cmp:1,gen:1,tags:1,fam:1,cont:1,geo:1,extra:1,w:1,src:1})[k]&&null}catch(e){}});['time','cmp','gen','tags','fam','cont','geo','extra','w','src'].forEach(k=>{const f={time:()=>{S.y1=DEF.y1;S.y2=NOW},cmp:()=>S.fair=true,gen:()=>{S.inc=[];S.exc=[]},tags:()=>S.tags=[],fam:()=>{S.fam={};S.famPreset='any';S.hideUnv=false},cont:()=>['vi','pr','dr','it'].forEach(k=>S[k]=0),geo:()=>{S.country='';S.lang=''},extra:()=>{S.rt1='';S.rt2=''},w:()=>S.w=Object.assign({},DEF.w),src:()=>SRCS().forEach(x=>S.sw[x.k]=x.w)};f[k]()});go();refreshCards()}}
 $('fBtn').onclick=()=>{const f=$('filters');f.style.display=f.style.display==='none'?'block':'none'};
 $('tabs').onclick=e=>{const v=e.target.dataset.v;if(!v)return;S.tab=v;[...$('tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.v===v));go()};
-let qT;$('q').oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{Q=e.target.value.trim();go()},250)};
+let qT;$('q').oninput=e=>{clearTimeout(qT);qT=setTimeout(()=>{Q=e.target.value.trim();$('filters').style.display='none';go()},300)};
+$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);Q=e.target.value.trim();go();toResults();e.target.blur()}};
 
 /* ================= sheets ================= */
 let sy=0;
@@ -401,7 +412,7 @@ function detail(f){const cs=consensus(f),V=vById();const crit=(DB.meta.critics.f
   <div class="btns"><button class="btn alt" id="simThis">🎯 أفلام تشبهه</button></div>`);
   $('sheet').querySelectorAll('[data-uf]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.uf.split(':');USR.fam[f.id]=Object.assign(USR.fam[f.id]||{},{[k]:+v});store.set('usr',USR);go(true);detail(f);toast('حُفظ تصحيحك')});
   $('addTag').onclick=()=>{const v=$('myTag').value.trim();const P=parseQuery(v);if(!P.tags.length){toast('لم أجد وسمًا بهذا الاسم');return}USR.tags[f.id]=[...new Set((USR.tags[f.id]||[]).concat(P.tags))];store.set('usr',USR);f.tags=[...new Set(f.tags.concat(P.tags))];toast('أُضيف الوسم');detail(f)};
-  $('simThis').onclick=()=>{closeSheet();const asp=window._simSel();SIM={ref:f,asp};$('descSm').textContent='يشبه: '+f.t;$('descSm').classList.add('act');go()};
+  $('simThis').onclick=()=>{closeSheet();const asp=window._simSel();SIM={ref:f,asp};$('descSm').textContent='يشبه: '+f.t;$('descSm').classList.add('act');go();toResults()};
 }
 
 /* ================= AI (copy prompt / paste answer / optional Gemini key) ================= */
@@ -500,7 +511,7 @@ async function fetchWD(list){if(wdBusy)return;const need=list.filter(f=>!(f.id i
 
 /* ================= PWA ================= */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(reg=>{reg.addEventListener('updatefound',()=>{const nw=reg.installing;nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller){const t=$('toast');t.innerHTML='يتوفر إصدار جديد <button class="btn" style="padding:4px 10px;margin-inline-start:8px" onclick="location.reload()">تحديث</button>';t.style.display='block'}})})})}
-load().catch(e=>{document.querySelector('main').innerHTML='<div class="empty">تعذّر تحميل البيانات. افتح التطبيق مرة بالإنترنت ليُحفظ على جهازك.</div>'});
+load().catch(e=>{document.querySelector('main').innerHTML='<div class="empty">'+(e.message==='missing'?'ملف البيانات data.json غير موجود في المستودع. ارفعه بجانب index.html ثم أعد فتح التطبيق.':e.message==='net'?'لا يوجد اتصال بالإنترنت، وهذه أول مرة يُفتح فيها التطبيق. افتحه مرة بالإنترنت ليُحفظ على جهازك.':'تعذّر تشغيل التطبيق: '+esc(e.message))+'</div>'});
 }
 </script>
 </body>
